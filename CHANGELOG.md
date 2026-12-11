@@ -31,6 +31,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **MCP spec 2025-11-25 conformance** — brought the server up to the current MCP
+  revision (negotiation stays backward-compatible; a `2024-11-05` client still
+  gets `2024-11-05` echoed):
+  - **Protocol correctness**: wired `resources/subscribe` + `resources/unsubscribe`
+    (previously advertised but returned `MethodNotFound`); added change-notification
+    plumbing (`notifications/tools|prompts|resources/list_changed`,
+    `notifications/resources/updated`); declared the `completions` capability;
+    protocol-version negotiation (`SupportedProtocolVersions` + fallback to latest)
+  - **Tool & content richness**: tool `annotations` (readOnly/destructive/idempotent/
+    openWorld hints) + `title`; structured output (`outputSchema` + `structuredContent`);
+    content types `audio`, `resource_link`, embedded `resource`; `_meta` passthrough;
+    opaque-cursor pagination (`nextCursor`) on all list methods
+  - **Streamable HTTP transport** (2025-03-26, replaces deprecated HTTP+SSE) on a
+    single `/mcp` endpoint with `Mcp-Session-Id`, Origin validation, and SSE streams —
+    alongside stdio; see `docs/TRANSPORT.md`
+  - **OAuth 2.1 Resource Server** (2025-06-18) for the HTTP transport: Bearer
+    middleware, `/.well-known/oauth-protected-resource` (RFC 9728), RFC 8707 audience
+    binding, pluggable `TokenValidator` (fail-closed; default off)
+
+### Known gaps / follow-ups
+
+- Elicitation / sampling / roots (client features needing id-correlated outbound
+  requests) and Tasks (2025-11-25 experimental) are not yet implemented
+- Built-in tools don't yet set the new `title`/`annotations`/`outputSchema` via the
+  DTO registration path; `list_changed` emitters exist but aren't auto-triggered
+- HTTP transport tracks its own `Mcp-Session-Id` registry while the core server holds
+  a single session; full multi-client isolation and JWKS token validation are
+  documented extension points
+
 ## [1.3.0] - 2026-12-11
 
 ### Changed
