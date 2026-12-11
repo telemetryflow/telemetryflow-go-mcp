@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # TFO-GO-MCP Build Script
-# Version: 1.2.0
+# Version: 1.3.0
 # Description: Build TelemetryFlow GO MCP Server for various platforms
 # ==============================================================================
 
@@ -18,7 +18,7 @@ NC='\033[0m' # No Color
 
 # Configuration
 BINARY_NAME="tfo-mcp"
-VERSION="${VERSION:-1.2.0}"
+VERSION="${VERSION:-1.3.0}"
 COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 BUILD_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 BUILD_DIR="${BUILD_DIR:-build}"
@@ -231,7 +231,7 @@ show_help() {
     echo "Examples:"
     echo "  $0 local                  # Build for current platform"
     echo "  $0 all                    # Build for all platforms"
-    echo "  VERSION=1.2.0 $0 release  # Create release with version 1.2.0"
+    echo "  VERSION=1.3.0 $0 release  # Create release with version 1.3.0"
 }
 
 # ==============================================================================

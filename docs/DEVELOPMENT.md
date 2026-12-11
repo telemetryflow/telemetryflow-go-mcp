@@ -902,7 +902,7 @@ flowchart LR
         PATCH["PATCH<br/>Bug fixes"]
     end
 
-    subgraph Example["Example: 1.2.0"]
+    subgraph Example["Example: 1.3.0"]
         M["1"]
         N["1"]
         P["2"]
@@ -928,7 +928,7 @@ make build-all
 make docker-push VERSION=1.1.3
 
 # Generate changelog
-git log --oneline v1.2.0..HEAD > CHANGELOG_NEW.md
+git log --oneline v1.3.0..HEAD > CHANGELOG_NEW.md
 ```
 
 ### GoReleaser Configuration

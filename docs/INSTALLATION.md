@@ -276,7 +276,7 @@ tfo-mcp version
 
 ```bash
 # Build with specific version
-make build VERSION=1.2.0
+make build VERSION=1.3.0
 
 # Build with debug symbols
 go build -gcflags="all=-N -l" -o tfo-mcp ./cmd/mcp
@@ -297,7 +297,7 @@ make build-all
 go install github.com/telemetryflow/telemetryflow-go-mcp/cmd/mcp@latest
 
 # Install specific version
-go install github.com/telemetryflow/telemetryflow-go-mcp/cmd/mcp@v1.2.0
+go install github.com/telemetryflow/telemetryflow-go-mcp/cmd/mcp@v1.3.0
 
 # Verify
 tfo-mcp version
@@ -332,7 +332,7 @@ flowchart TB
 docker pull devopscorner/tfo-mcp:latest
 
 # Pull specific version
-docker pull devopscorner/tfo-mcp:1.2.0
+docker pull devopscorner/tfo-mcp:1.3.0
 
 # Verify image
 docker images devopscorner/tfo-mcp
@@ -405,7 +405,7 @@ See the full [docker-compose.yaml](../docker-compose.yaml) for complete configur
 docker build -t my-tfo-mcp:latest .
 
 # Build with specific tag
-docker build -t my-tfo-mcp:1.2.0 .
+docker build -t my-tfo-mcp:1.3.0 .
 
 # Build multi-platform
 docker buildx build \
@@ -539,7 +539,7 @@ tfo-mcp version
 
 # Expected output:
 # TFO-GO-MCP - TelemetryFlow GO MCP Server
-# Version:    1.2.0
+# Version:    1.3.0
 # Go Version: go1.26
 # ...
 

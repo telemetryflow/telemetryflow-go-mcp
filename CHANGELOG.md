@@ -7,7 +7,7 @@
 
   <h3>TelemetryFlow GO MCP Server (TFO-GO-MCP)</h3>
 
-[![Version](https://img.shields.io/badge/Version-1.2.0-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.0-orange.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://golang.org/)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--11--25-purple?logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=)](https://modelcontextprotocol.io/)
@@ -31,8 +31,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-11
+
 ### Changed
 
+- Bumped the server/service version string **`1.2.0` → `1.3.0`** across the
+  runtime (`cmd/mcp/main.go`, config/server-info defaults, telemetry service
+  version, GORM/SQL `server_version` defaults), build and deploy surfaces
+  (`Dockerfile`, `Makefile`, `docker-compose.yaml`, `.env.example`, scripts,
+  `configs/tfo-mcp.yaml`), and all docs/badges. The bundled `telemetryflow-go-sdk`
+  dependency stays at `v1.2.0`
 - Rebranded product positioning across source headers and docs from "Community
   Enterprise Observability Platform" to "AI-Powered Observability & Incident
   Response Management (IRM) Platform"; aligned contact/security emails to the
@@ -279,6 +287,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date       | Highlights                                                                |
 | ------- | ---------- | ------------------------------------------------------------------------- |
+| 1.3.0   | 2026-12-11 | MCP protocol 2025-11-25, Anthropic SDK v1.84.0, IRM rebrand, ecosystem bump |
 | 1.2.0   | 2026-05-28 | ContextCollector, PromptBuilder, 70+ context types, 11 MCP tools, Go 1.26 |
 | 1.1.2   | 2025-01-09 | Database infrastructure, CI/CD, analytics, comprehensive tests            |
 | 1.1.1   | 2025-01-05 | Initial structure, basic protocol support                                 |
@@ -312,7 +321,8 @@ tfo-mcp version
 - [Documentation](docs/README.md)
 - [Issue Tracker](https://github.com/telemetryflow/telemetryflow-go-mcp/issues)
 
-[Unreleased]: https://github.com/telemetryflow/telemetryflow-go-mcp/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/telemetryflow/telemetryflow-go-mcp/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/telemetryflow/telemetryflow-go-mcp/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/telemetryflow/telemetryflow-go-mcp/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/telemetryflow/telemetryflow-go-mcp/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/telemetryflow/telemetryflow-go-mcp/compare/v1.1.0...v1.1.1

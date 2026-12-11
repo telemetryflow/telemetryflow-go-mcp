@@ -77,7 +77,7 @@ func DefaultObservabilityConfig() *ObservabilityConfig {
 	return &ObservabilityConfig{
 		Endpoint:         "api.telemetryflow.id:4317",
 		ServiceName:      "telemetryflow-go-mcp",
-		ServiceVersion:   "1.2.0",
+		ServiceVersion:   "1.3.0",
 		ServiceNamespace: "telemetryflow",
 		Environment:      "production",
 		EnableMetrics:    true,
@@ -144,9 +144,9 @@ func NewObservabilityFromEnv() (*Observability, error) {
 
 	return &Observability{
 		client:         client,
-		tracer:         NewTFOTracer(client, "telemetryflow-go-mcp", "1.2.0"),
+		tracer:         NewTFOTracer(client, "telemetryflow-go-mcp", "1.3.0"),
 		serviceName:    "telemetryflow-go-mcp",
-		serviceVersion: "1.2.0",
+		serviceVersion: "1.3.0",
 		environment:    "production",
 	}, nil
 }

@@ -7,7 +7,7 @@
 
   <h3>TelemetryFlow GO MCP Server (TFO-GO-MCP)</h3>
 
-[![Version](https://img.shields.io/badge/Version-1.2.0-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.3.0-orange.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://golang.org/)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--11--25-purple?logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=)](https://modelcontextprotocol.io/)
@@ -53,7 +53,7 @@ graph LR
             COLLECTOR[TFO-Collector v1.4.0<br/>OTEL v0.152.1]
         end
         subgraph "AI Integration"
-            MCP_GO[TFO-Go-MCP v1.2.0<br/>LLM + MCP + Context]
+            MCP_GO[TFO-Go-MCP v1.3.0<br/>LLM + MCP + Context]
             MCP_PY[TFO-Python-MCP v1.2.0<br/>LLM + MCP + Context]
         end
         subgraph "Platform"
@@ -88,7 +88,7 @@ graph LR
 | TFO-Collector      | v1.4.0     | Collector v0.152.1 | Central Telemetry Processing      |
 | TFO-Go-SDK         | v1.2.0     | SDK v1.43.0        | Go Instrumentation                |
 | TFO-Python-SDK     | v1.2.0     | SDK v1.42.1        | Python Instrumentation            |
-| **TFO-Go-MCP**     | **v1.2.0** | **SDK v1.43.0**    | **Go MCP Server + LLM AI**        |
+| **TFO-Go-MCP**     | **v1.3.0** | **SDK v1.43.0**    | **Go MCP Server + LLM AI**        |
 | TFO-Python-MCP     | v1.2.0     | TFO SDK v1.2.0     | Python MCP Server + LLM AI        |
 
 ---
@@ -97,7 +97,7 @@ graph LR
 
 | Property             | Value                                                   |
 | -------------------- | ------------------------------------------------------- |
-| **Version**          | 1.2.0                                                   |
+| **Version**          | 1.3.0                                                   |
 | **Language**         | Go 1.26+                                                |
 | **MCP Protocol**     | 2025-11-25                                              |
 | **MCP SDK**          | mcp-go v0.54.1 (official)                               |
@@ -351,12 +351,12 @@ go install github.com/telemetryflow/telemetryflow-go-mcp/cmd/mcp@latest
 
 ```bash
 # Build image
-docker build -t telemetryflow-go-mcp:1.2.0 .
+docker build -t telemetryflow-go-mcp:1.3.0 .
 
 # Run container
 docker run --rm -it \
   -e ANTHROPIC_API_KEY="your-api-key" \
-  telemetryflow-go-mcp:1.2.0
+  telemetryflow-go-mcp:1.3.0
 ```
 
 ---
@@ -370,12 +370,12 @@ Create `tfo-mcp.yaml` or use `configs/tfo-mcp.yaml`:
 ```yaml
 # =============================================================================
 # TelemetryFlow GO MCP Server Configuration
-# Version: 1.2.0
+# Version: 1.3.0
 # =============================================================================
 
 server:
   name: "TelemetryFlow-MCP"
-  version: "1.2.0"
+  version: "1.3.0"
   transport: "stdio" # stdio, sse, websocket
   debug: false
 

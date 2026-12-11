@@ -169,7 +169,7 @@ func DefaultConfig() *Config {
 	return &Config{
 		Server: ServerConfig{
 			Name:            "TelemetryFlow-MCP",
-			Version:         "1.2.0",
+			Version:         "1.3.0",
 			Host:            "localhost",
 			Port:            8080,
 			Transport:       "stdio",

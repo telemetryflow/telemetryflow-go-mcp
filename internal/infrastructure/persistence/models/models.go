@@ -136,7 +136,7 @@ type Session struct {
 	ClientName      string     `gorm:"type:varchar(255)" json:"clientName,omitempty"`
 	ClientVersion   string     `gorm:"type:varchar(50)" json:"clientVersion,omitempty"`
 	ServerName      string     `gorm:"type:varchar(255);not null;default:'TelemetryFlow-MCP'" json:"serverName"`
-	ServerVersion   string     `gorm:"type:varchar(50);not null;default:'1.2.0'" json:"serverVersion"`
+	ServerVersion   string     `gorm:"type:varchar(50);not null;default:'1.3.0'" json:"serverVersion"`
 	Capabilities    JSONB      `gorm:"type:jsonb;not null;default:'{}'" json:"capabilities"`
 	LogLevel        string     `gorm:"type:varchar(20);not null;default:'info'" json:"logLevel"`
 	Metadata        JSONB      `gorm:"type:jsonb;not null;default:'{}'" json:"metadata"`

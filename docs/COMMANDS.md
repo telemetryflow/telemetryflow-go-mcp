@@ -140,7 +140,7 @@ tfo-mcp version
 
 ```
 TFO-GO-MCP - TelemetryFlow GO MCP Server
-Version:    1.2.0
+Version:    1.3.0
 Go Version: go1.26
 Build Date: 2024-01-15
 Git Commit: abc1234
@@ -295,7 +295,7 @@ sequenceDiagram
     },
     "serverInfo": {
       "name": "tfo-mcp",
-      "version": "1.2.0"
+      "version": "1.3.0"
     }
   }
 }

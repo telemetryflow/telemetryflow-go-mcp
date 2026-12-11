@@ -42,7 +42,7 @@ import (
 
 var (
 	// Version information (set at build time)
-	version   = "1.2.0"
+	version   = "1.3.0"
 	commit    = "unknown"
 	buildDate = "unknown"
 

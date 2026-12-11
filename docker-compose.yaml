@@ -44,10 +44,10 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        VERSION: ${TELEMETRYFLOW_MCP_VERSION:-1.2.0}
+        VERSION: ${TELEMETRYFLOW_MCP_VERSION:-1.3.0}
         COMMIT: ${TELEMETRYFLOW_MCP_COMMIT:-unknown}
         BUILD_DATE: ${TELEMETRYFLOW_MCP_BUILD_DATE:-unknown}
-    image: telemetryflow/tfo-mcp:${TELEMETRYFLOW_MCP_VERSION:-1.2.0}
+    image: telemetryflow/tfo-mcp:${TELEMETRYFLOW_MCP_VERSION:-1.3.0}
     container_name: ${CONTAINER_MCP:-telemetryflow_mcp_server}
     restart: unless-stopped
     platform: linux/amd64
@@ -75,7 +75,7 @@ services:
       TELEMETRYFLOW_API_KEY: ${TELEMETRYFLOW_API_KEY}
       TELEMETRYFLOW_ENDPOINT: ${TELEMETRYFLOW_ENDPOINT:-tfo-collector:4317}
       TELEMETRYFLOW_SERVICE_NAME: ${TELEMETRYFLOW_SERVICE_NAME:-telemetryflow-go-mcp}
-      TELEMETRYFLOW_SERVICE_VERSION: ${TELEMETRYFLOW_MCP_VERSION:-1.2.0}
+      TELEMETRYFLOW_SERVICE_VERSION: ${TELEMETRYFLOW_MCP_VERSION:-1.3.0}
       TELEMETRYFLOW_ENVIRONMENT: ${TELEMETRYFLOW_ENVIRONMENT:-development}
 
       # OpenTelemetry (fallback if TELEMETRYFLOW SDK not configured)

@@ -13,7 +13,7 @@ import (
 func TestDefaultConfig(t *testing.T) {
 	cfg := config.DefaultConfig()
 	assert.Equal(t, "TelemetryFlow-MCP", cfg.Server.Name)
-	assert.Equal(t, "1.2.0", cfg.Server.Version)
+	assert.Equal(t, "1.3.0", cfg.Server.Version)
 	assert.Equal(t, "localhost", cfg.Server.Host)
 	assert.Equal(t, 8080, cfg.Server.Port)
 	assert.Equal(t, "stdio", cfg.Server.Transport)

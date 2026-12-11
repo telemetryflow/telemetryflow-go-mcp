@@ -1,6 +1,6 @@
 # TelemetryFlow GO MCP Server Architecture
 
-- **Version:** 1.2.0
+- **Version:** 1.3.0
 - **MCP Protocol:** 2025-11-25
 - **Last Updated:** May 2026
 - **Status:** Production Ready
@@ -1627,7 +1627,7 @@ telemetryflow-go-mcp/
 
 | Component        | Version       | Compatibility         |
 | ---------------- | ------------- | --------------------- |
-| TFO-GO-MCP       | v1.2.0        | MCP 2025-11-25        |
+| TFO-GO-MCP       | v1.3.0        | MCP 2025-11-25        |
 | Go               | 1.26+         | Required              |
 | anthropic-sdk-go | v1.84.0       | Claude API            |
 | OTEL SDK         | v1.43.0       | TFO ecosystem aligned |

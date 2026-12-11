@@ -118,7 +118,7 @@ func NewSession() *Session {
 		state:           SessionStateCreated,
 		serverInfo: &ServerInfo{
 			Name:    "TelemetryFlow-MCP",
-			Version: "1.2.0",
+			Version: "1.3.0",
 		},
 		capabilities: &SessionCapabilities{
 			Tools:     &ToolsCapability{ListChanged: true},

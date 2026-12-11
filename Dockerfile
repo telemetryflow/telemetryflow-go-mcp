@@ -9,7 +9,7 @@
 FROM golang:1.26-alpine AS builder
 
 # Build arguments
-ARG VERSION=1.2.0
+ARG VERSION=1.3.0
 ARG COMMIT=unknown
 ARG BUILD_DATE=unknown
 
@@ -52,7 +52,7 @@ FROM alpine:3.23
 # =============================================================================
 LABEL org.opencontainers.image.title="TelemetryFlow GO MCP Server" \
     org.opencontainers.image.description="Enterprise MCP (Model Context Protocol) server for AI-powered observability - AI-Powered Observability & Incident Response Management (IRM) Platform" \
-    org.opencontainers.image.version="1.2.0" \
+    org.opencontainers.image.version="1.3.0" \
     org.opencontainers.image.vendor="TelemetryFlow" \
     org.opencontainers.image.authors="Telemetri Data Indonesia <support@telemetryflow.id>" \
     org.opencontainers.image.url="https://telemetryflow.id" \
@@ -102,7 +102,7 @@ ENV ANTHROPIC_API_KEY=""
 ENV TELEMETRYFLOW_API_KEY=""
 ENV TELEMETRYFLOW_ENDPOINT="https://api.telemetryflow.io"
 ENV TELEMETRYFLOW_SERVICE_NAME="telemetryflow-go-mcp"
-ENV TELEMETRYFLOW_SERVICE_VERSION="1.2.0"
+ENV TELEMETRYFLOW_SERVICE_VERSION="1.3.0"
 ENV TELEMETRYFLOW_ENVIRONMENT="production"
 
 # Server Configuration

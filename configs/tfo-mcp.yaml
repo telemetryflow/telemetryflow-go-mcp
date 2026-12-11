@@ -1,10 +1,10 @@
 # TelemetryFlow GO MCP Server Configuration
-# Version: 1.2.0
+# Version: 1.3.0
 
 # Server configuration
 server:
   name: "TelemetryFlow-MCP"
-  version: "1.2.0"
+  version: "1.3.0"
   host: "localhost"
   port: 8080
   # Transport type: "stdio", "sse", "websocket"

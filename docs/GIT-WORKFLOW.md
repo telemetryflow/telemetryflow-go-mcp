@@ -201,7 +201,7 @@ flowchart TB
 ```
 release/<version>
 release/1.1.0
-release/1.2.0-rc1
+release/1.3.0-rc1
 ```
 
 **Rules:**
@@ -552,28 +552,28 @@ flowchart TB
 # Create release branch
 git checkout develop
 git pull origin develop
-git checkout -b release/1.2.0
+git checkout -b release/1.3.0
 
 # Bump version in files
 # Update CHANGELOG.md
 # Commit changes
-git commit -m "chore(release): prepare v1.2.0"
+git commit -m "chore(release): prepare v1.3.0"
 
 # Merge to main
 git checkout main
 git pull origin main
-git merge --no-ff release/1.2.0
-git tag -a v1.2.0 -m "Release v1.2.0"
+git merge --no-ff release/1.3.0
+git tag -a v1.3.0 -m "Release v1.3.0"
 git push origin main --tags
 
 # Back-merge to develop
 git checkout develop
-git merge --no-ff release/1.2.0
+git merge --no-ff release/1.3.0
 git push origin develop
 
 # Delete release branch
-git branch -d release/1.2.0
-git push origin --delete release/1.2.0
+git branch -d release/1.3.0
+git push origin --delete release/1.3.0
 ```
 
 ---

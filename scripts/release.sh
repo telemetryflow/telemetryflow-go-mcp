@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # TFO-GO-MCP Release Script
-# Version: 1.2.0
+# Version: 1.3.0
 # Description: Create releases for TelemetryFlow GO MCP Server
 # ==============================================================================
 
@@ -79,7 +79,7 @@ get_version() {
 
         if [[ -z "${VERSION}" ]]; then
             log_error "VERSION not specified and no git tag found"
-            log_info "Usage: VERSION=1.2.0 $0"
+            log_info "Usage: VERSION=1.3.0 $0"
             exit 1
         fi
     fi
@@ -301,9 +301,9 @@ show_help() {
     echo "  DRY_RUN       Set to 'true' for dry run"
     echo ""
     echo "Examples:"
-    echo "  VERSION=1.2.0 $0 build           # Build only"
-    echo "  VERSION=1.2.0 $0 full            # Full release"
-    echo "  VERSION=1.2.0 DRY_RUN=true $0 full  # Dry run"
+    echo "  VERSION=1.3.0 $0 build           # Build only"
+    echo "  VERSION=1.3.0 $0 full            # Full release"
+    echo "  VERSION=1.3.0 DRY_RUN=true $0 full  # Dry run"
 }
 
 print_summary() {

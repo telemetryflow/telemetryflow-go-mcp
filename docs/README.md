@@ -1,6 +1,6 @@
 # TelemetryFlow GO MCP Server Documentation
 
-- **Version:** 1.2.0
+- **Version:** 1.3.0
 - **MCP Protocol:** 2025-11-25
 - **Last Updated:** May 2026
 - **Status:** Production Ready
@@ -92,7 +92,7 @@ graph TB
 
 | Version | Date     | Changes                                     |
 | ------- | -------- | ------------------------------------------- |
-| 1.2.0   | May 2026 | Go 1.26, mcp-go, otel v1.43.0, vuln patches |
+| 1.3.0   | May 2026 | Go 1.26, mcp-go, otel v1.43.0, vuln patches |
 
 ---
 

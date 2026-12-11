@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # TFO-GO-MCP Docker Build Script
-# Version: 1.2.0
+# Version: 1.3.0
 # Description: Build and manage Docker images for TelemetryFlow GO MCP Server
 # ==============================================================================
 
@@ -18,7 +18,7 @@ NC='\033[0m' # No Color
 
 # Configuration
 IMAGE_NAME="${IMAGE_NAME:-telemetryflow-go-mcp}"
-VERSION="${VERSION:-1.2.0}"
+VERSION="${VERSION:-1.3.0}"
 REGISTRY="${REGISTRY:-}"
 PLATFORMS="${PLATFORMS:-linux/amd64,linux/arm64}"
 DOCKERFILE="${DOCKERFILE:-Dockerfile}"
@@ -257,7 +257,7 @@ show_help() {
     echo ""
     echo "Examples:"
     echo "  $0 build                        # Build image"
-    echo "  VERSION=1.2.0 $0 build          # Build with version"
+    echo "  VERSION=1.3.0 $0 build          # Build with version"
     echo "  REGISTRY=ghcr.io/user $0 build  # Build with registry"
     echo "  PUSH=true $0 multi              # Build and push multi-platform"
     echo "  $0 run                          # Run container"
