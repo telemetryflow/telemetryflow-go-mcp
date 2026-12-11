@@ -237,7 +237,7 @@ server:
 claude:
   api_key: "" # Use TELEMETRYFLOW_MCP_CLAUDE_API_KEY environment variable
   base_url: "https://api.anthropic.com"
-  model: "claude-sonnet-4-20250514"
+  default_model: "claude-opus-4-8"
   max_tokens: 4096
   temperature: 0.7
   top_p: 0.9
@@ -301,7 +301,7 @@ security:
 flowchart LR
     subgraph EnvVars["Environment Variables"]
         E1["TELEMETRYFLOW_MCP_CLAUDE_API_KEY"]
-        E2["TELEMETRYFLOW_MCP_CLAUDE_MODEL"]
+        E2["TELEMETRYFLOW_MCP_CLAUDE_DEFAULT_MODEL"]
         E3["TELEMETRYFLOW_MCP_LOG_LEVEL"]
         E4["TELEMETRYFLOW_MCP_TELEMETRY_ENABLED"]
         E5["TELEMETRYFLOW_MCP_SERVER_TIMEOUT"]
@@ -309,7 +309,7 @@ flowchart LR
 
     subgraph Config["Configuration Fields"]
         C1["claude.api_key"]
-        C2["claude.model"]
+        C2["claude.default_model"]
         C3["logging.level"]
         C4["telemetry.enabled"]
         C5["server.timeout"]
@@ -331,7 +331,7 @@ flowchart LR
 | -------------------------------------- | ----------------------------------------- | -------- | --------------------------- | ------------------------- |
 | `TELEMETRYFLOW_MCP_CLAUDE_API_KEY`     | `claude.api_key`                          | string   | ""                          | Claude API key (required) |
 | `TELEMETRYFLOW_MCP_CLAUDE_BASE_URL`    | `claude.base_url`                         | string   | "https://api.anthropic.com" | Claude API base URL       |
-| `TELEMETRYFLOW_MCP_CLAUDE_MODEL`       | `claude.model`                            | string   | "claude-sonnet-4-20250514"  | Default Claude model      |
+| `TELEMETRYFLOW_MCP_CLAUDE_DEFAULT_MODEL` | `claude.default_model`                  | string   | "claude-opus-4-8"           | Default Claude model      |
 | `TELEMETRYFLOW_MCP_CLAUDE_MAX_TOKENS`  | `claude.max_tokens`                       | int      | 4096                        | Maximum response tokens   |
 | `TELEMETRYFLOW_MCP_CLAUDE_TEMPERATURE` | `claude.temperature`                      | float    | 0.7                         | Response temperature      |
 | `TELEMETRYFLOW_MCP_SERVER_NAME`        | `server.name`                             | string   | "tfo-mcp"                   | Server name               |
@@ -350,7 +350,7 @@ flowchart LR
 export TELEMETRYFLOW_MCP_CLAUDE_API_KEY="sk-ant-api03-..."
 
 # Optional - Model selection
-export TELEMETRYFLOW_MCP_CLAUDE_MODEL="claude-sonnet-4-20250514"
+export TELEMETRYFLOW_MCP_CLAUDE_DEFAULT_MODEL="claude-opus-4-8"
 
 # Optional - Logging
 export TELEMETRYFLOW_MCP_LOG_LEVEL="debug"
@@ -460,7 +460,7 @@ flowchart TB
 | --------------------- | -------- | --------------------------- | -------------------------- |
 | `api_key`             | string   | ""                          | Claude API key (required)  |
 | `base_url`            | string   | "https://api.anthropic.com" | API base URL               |
-| `model`               | string   | "claude-sonnet-4-20250514"  | Default model              |
+| `default_model`       | string   | "claude-opus-4-8"           | Default model              |
 | `max_tokens`          | int      | 4096                        | Maximum response tokens    |
 | `temperature`         | float    | 0.7                         | Response randomness (0-1)  |
 | `top_p`               | float    | 0.9                         | Nucleus sampling threshold |
@@ -476,10 +476,10 @@ flowchart TB
 flowchart LR
     subgraph Models["Claude Models"]
         direction TB
-        OPUS["claude-opus-4-20250514<br/>Most Capable"]
-        SONNET["claude-sonnet-4-20250514<br/>Balanced"]
-        SONNET35["claude-3-5-sonnet-20241022<br/>Fast & Capable"]
-        HAIKU["claude-3-5-haiku-20241022<br/>Fastest"]
+        OPUS["claude-opus-4-8<br/>Default / Most Capable"]
+        OPUS55["claude-opus-5-5<br/>Frontier"]
+        SONNET["claude-sonnet-5<br/>Balanced"]
+        HAIKU["claude-haiku-4-5<br/>Fastest"]
     end
 
     subgraph UseCase["Use Cases"]
@@ -489,14 +489,14 @@ flowchart LR
         UC4["Quick Responses"]
     end
 
-    OPUS --> UC1
-    SONNET --> UC2
-    SONNET35 --> UC3
+    OPUS55 --> UC1
+    OPUS --> UC2
+    SONNET --> UC3
     HAIKU --> UC4
 
     style OPUS fill:#e1bee7,stroke:#9c27b0
+    style OPUS55 fill:#d1c4e9,stroke:#673ab7
     style SONNET fill:#c5cae9,stroke:#3f51b5
-    style SONNET35 fill:#b2dfdb,stroke:#009688
     style HAIKU fill:#ffe0b2,stroke:#ff9800
 ```
 
@@ -506,7 +506,7 @@ flowchart LR
 claude:
   api_key: "" # Use TELEMETRYFLOW_MCP_CLAUDE_API_KEY env var
   base_url: "https://api.anthropic.com"
-  model: "claude-sonnet-4-20250514"
+  default_model: "claude-opus-4-8"
   max_tokens: 4096
   temperature: 0.7
   top_p: 0.9
@@ -898,7 +898,7 @@ server:
   timeout: 30s
 
 claude:
-  model: "claude-sonnet-4-20250514"
+  default_model: "claude-opus-4-8"
   max_tokens: 4096
   temperature: 0.7
   retry:

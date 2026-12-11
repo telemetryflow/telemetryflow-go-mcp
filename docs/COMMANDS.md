@@ -379,7 +379,7 @@ sequenceDiagram
     "name": "claude_conversation",
     "arguments": {
       "message": "What is the capital of France?",
-      "model": "claude-sonnet-4-20250514"
+      "model": "claude-opus-4-8"
     }
   }
 }
@@ -670,7 +670,7 @@ sequenceDiagram
   "name": "claude_conversation",
   "arguments": {
     "message": "Explain recursion in programming",
-    "model": "claude-sonnet-4-20250514",
+    "model": "claude-opus-4-8",
     "system_prompt": "You are a helpful programming tutor",
     "max_tokens": 1000
   }

@@ -381,7 +381,7 @@ server:
 
 claude:
   # api_key: Set via ANTHROPIC_API_KEY env var
-  default_model: "claude-opus-4-7"
+  default_model: "claude-opus-4-8"
   max_tokens: 4096
   temperature: 1.0
   timeout: "120s"
@@ -418,7 +418,7 @@ telemetry:
 | `TELEMETRYFLOW_MCP_LOG_LEVEL`            | Log level                 | `info`                     |
 | `TELEMETRYFLOW_MCP_LOG_FORMAT`           | Log format                | `json`                     |
 | `TELEMETRYFLOW_MCP_DEBUG`                | Debug mode                | `false`                    |
-| `TELEMETRYFLOW_MCP_CLAUDE_DEFAULT_MODEL` | Default Claude model      | `claude-opus-4-7`          |
+| `TELEMETRYFLOW_MCP_CLAUDE_DEFAULT_MODEL` | Default Claude model      | `claude-opus-4-8`          |
 | `TELEMETRYFLOW_MCP_OTLP_ENDPOINT`        | OTEL collector endpoint   | `localhost:4317`           |
 | `TELEMETRYFLOW_MCP_POSTGRES_URL`         | PostgreSQL connection URL | -                          |
 | `TELEMETRYFLOW_MCP_CLICKHOUSE_URL`       | ClickHouse connection URL | -                          |
@@ -646,7 +646,7 @@ make test-bench
 
 | Provider  | Example Models                                | API Key Env Variable        |
 | --------- | --------------------------------------------- | --------------------------- |
-| Anthropic | Claude 4 Opus, Claude 4 Sonnet, Claude 3.5    | `ANTHROPIC_API_KEY`         |
+| Anthropic | Claude Opus 5.5, Sonnet 5, Opus 4.8           | `ANTHROPIC_API_KEY`         |
 | Google    | Gemini 3.5 Flash, Gemini 2.5 Pro/Flash        | `GOOGLE_API_KEY`            |
 | OpenAI    | GPT-5.5 Pro, GPT-5.4, o3                      | `OPENAI_API_KEY`            |
 | DeepSeek  | DeepSeek V4 Pro, DeepSeek R1/R2 Reasoner      | `DEEPSEEK_API_KEY`          |
@@ -660,7 +660,7 @@ make test-bench
 
 ### Default Model
 
-The default model is `claude-opus-4-7` (Anthropic Claude 4 Opus), configurable via the `claude.default_model` setting or `TELEMETRYFLOW_MCP_CLAUDE_DEFAULT_MODEL` environment variable.
+The default model is `claude-opus-4-8` (Anthropic Claude Opus 4.8, matching the TFO-Platform global default), configurable via the `claude.default_model` setting or `TELEMETRYFLOW_MCP_CLAUDE_DEFAULT_MODEL` environment variable.
 
 ---
 

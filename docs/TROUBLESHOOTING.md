@@ -473,14 +473,18 @@ security:
 ```yaml
 # Use valid model name
 claude:
-  model: "claude-sonnet-4-20250514" # Correct
+  default_model: "claude-opus-4-8" # Correct (TFO-Platform global default)
 
 
-# Available models:
-# - claude-opus-4-20250514
-# - claude-sonnet-4-20250514
-# - claude-3-5-sonnet-20241022
-# - claude-3-5-haiku-20241022
+# Common models (full list: Model.IsValid in internal/domain/valueobjects/content.go,
+# mirrored from the TFO-Platform catalog 01-anthropic.seed.ts):
+# - claude-opus-4-8   (default)
+# - claude-opus-5-5
+# - claude-opus-5
+# - claude-sonnet-5
+# - claude-fable-5
+# - claude-sonnet-4-6
+# - claude-haiku-4-5
 ```
 
 ### Token Limit Exceeded
