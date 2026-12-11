@@ -169,7 +169,7 @@ func (s *Session) BeforeCreate(tx *gorm.DB) error {
 type Conversation struct {
 	ID            uuid.UUID   `gorm:"type:uuid;primary_key;default:uuid_generate_v4()" json:"id"`
 	SessionID     uuid.UUID   `gorm:"type:uuid;not null;index" json:"sessionId"`
-	Model         string      `gorm:"type:varchar(100);not null;default:'claude-opus-4-7'" json:"model"`
+	Model         string      `gorm:"type:varchar(100);not null;default:'claude-opus-4-8'" json:"model"`
 	SystemPrompt  string      `gorm:"type:text" json:"systemPrompt,omitempty"`
 	Status        string      `gorm:"type:varchar(20);not null;default:'active'" json:"status"`
 	MaxTokens     int         `gorm:"not null;default:4096" json:"maxTokens"`

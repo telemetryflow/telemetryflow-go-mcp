@@ -17,7 +17,7 @@ func TestDefaultConfig(t *testing.T) {
 	assert.Equal(t, "localhost", cfg.Server.Host)
 	assert.Equal(t, 8080, cfg.Server.Port)
 	assert.Equal(t, "stdio", cfg.Server.Transport)
-	assert.Equal(t, "claude-opus-4-7", cfg.Claude.DefaultModel)
+	assert.Equal(t, "claude-opus-4-8", cfg.Claude.DefaultModel)
 	assert.Equal(t, 4096, cfg.Claude.MaxTokens)
 	assert.Equal(t, "2025-11-25", cfg.MCP.ProtocolVersion)
 	assert.True(t, cfg.MCP.EnableTools)

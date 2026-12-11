@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 CREATE TABLE IF NOT EXISTS conversations (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     session_id UUID NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
-    model VARCHAR(100) NOT NULL DEFAULT 'claude-opus-4-7',
+    model VARCHAR(100) NOT NULL DEFAULT 'claude-opus-4-8',
     system_prompt TEXT,
     status VARCHAR(20) NOT NULL DEFAULT 'active',
     max_tokens INTEGER NOT NULL DEFAULT 4096,

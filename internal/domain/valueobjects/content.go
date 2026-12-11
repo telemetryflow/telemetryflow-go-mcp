@@ -104,7 +104,25 @@ func (r Role) String() string {
 type Model string
 
 // Anthropic Claude
+// Mirrors the TFO-Platform Anthropic catalog
+// (backend/.../llm/.../seeds/01-anthropic.seed.ts). Keep in sync: a model the
+// Platform serves but is absent here is hard-rejected by Model.IsValid().
 const (
+	// Claude 5 family — current lineup
+	ModelClaudeFable51 Model = "claude-fable-5-1"
+	ModelClaudeOpus55  Model = "claude-opus-5-5"
+	ModelClaudeOpus5   Model = "claude-opus-5"
+	ModelClaudeSonnet5 Model = "claude-sonnet-5"
+	ModelClaudeFable5  Model = "claude-fable-5"
+
+	// Codenamed / internal (unlisted, kept active)
+	ModelClaudeFable1     Model = "claude-fable-1"
+	ModelClaudeMythosPrev Model = "claude-mythos-preview"
+
+	// The ONE global default — Opus 4.8, still served
+	ModelClaudeOpus48 Model = "claude-opus-4-8"
+
+	// Legacy but still served
 	ModelClaudeOpus47     Model = "claude-opus-4-7"
 	ModelClaudeOpus47Fast Model = "claude-opus-4-7-fast"
 	ModelClaudeOpus46     Model = "claude-opus-4-6"
@@ -115,7 +133,6 @@ const (
 	ModelClaudeHaiku45    Model = "claude-haiku-4-5"
 	ModelClaudeHaiku45Oct Model = "claude-haiku-4-5-20251001"
 	ModelClaudeSonnet4    Model = "claude-sonnet-4-20250514"
-	ModelClaudeMythosPrev Model = "claude-mythos-preview"
 )
 
 // Google Gemini
@@ -244,13 +261,16 @@ const (
 	ModelMiMo7B0321  Model = "mimo-7b-0321"
 )
 
-// DefaultModel is the default model to use
-const DefaultModel = ModelClaudeOpus47
+// DefaultModel is the default model to use.
+// Matches the TFO-Platform global default (Anthropic Claude Opus 4.8).
+const DefaultModel = ModelClaudeOpus48
 
 // IsValid checks if the model is a known TFO-Platform model
 func (m Model) IsValid() bool {
 	switch m {
-	case ModelClaudeOpus47, ModelClaudeOpus47Fast, ModelClaudeOpus46, ModelClaudeOpus46Fast,
+	case ModelClaudeFable51, ModelClaudeOpus55, ModelClaudeOpus5, ModelClaudeSonnet5,
+		ModelClaudeFable5, ModelClaudeFable1, ModelClaudeOpus48,
+		ModelClaudeOpus47, ModelClaudeOpus47Fast, ModelClaudeOpus46, ModelClaudeOpus46Fast,
 		ModelClaudeSonnet46, ModelClaudeOpus45, ModelClaudeSonnet45, ModelClaudeHaiku45,
 		ModelClaudeHaiku45Oct, ModelClaudeSonnet4, ModelClaudeMythosPrev,
 		ModelGemini35Flash, ModelGemini31FlashLite, ModelGemini31ProPreview,

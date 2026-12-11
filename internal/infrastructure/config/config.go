@@ -231,7 +231,7 @@ func DefaultConfig() *Config {
 		},
 		Claude: ClaudeConfig{
 			BaseURL:        "https://api.anthropic.com",
-			DefaultModel:   "claude-opus-4-7",
+			DefaultModel:   "claude-opus-4-8",
 			MaxTokens:      4096,
 			Temperature:    1.0,
 			TopP:           1.0,

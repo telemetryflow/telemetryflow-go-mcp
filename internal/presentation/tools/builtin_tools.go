@@ -131,12 +131,13 @@ func (r *ToolRegistry) registerClaudeConversation() {
 			},
 			"model": {
 				Type:        "string",
-				Description: "The LLM model to use (default: claude-opus-4-7). Supported: Anthropic Claude, Google Gemini, OpenAI GPT/o, DeepSeek, Qwen, Mistral, Grok, Kimi, Zhipu GLM, Xiaomi MiMo",
+				Description: "The LLM model to use (default: claude-opus-4-8). Supported: Anthropic Claude, Google Gemini, OpenAI GPT/o, DeepSeek, Qwen, Mistral, Grok, Kimi, Zhipu GLM, Xiaomi MiMo",
 				Enum: []interface{}{
+					"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5", "claude-fable-5",
+					"claude-fable-1", "claude-mythos-preview", "claude-opus-4-8",
 					"claude-opus-4-7", "claude-opus-4-7-fast", "claude-opus-4-6", "claude-opus-4-6-fast",
 					"claude-sonnet-4-6", "claude-opus-4-5", "claude-sonnet-4-5-20250929",
 					"claude-haiku-4-5", "claude-haiku-4-5-20251001", "claude-sonnet-4-20250514",
-					"claude-mythos-preview",
 					"gemini-3.5-flash", "gemini-2.5-pro", "gemini-2.5-flash",
 					"gpt-5.5-pro", "gpt-5.5", "gpt-5.4-pro", "gpt-5.4", "o3",
 					"deepseek-v4-pro", "deepseek-v4-flash", "deepseek-chat", "deepseek-reasoner",

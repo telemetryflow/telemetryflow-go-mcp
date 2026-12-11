@@ -98,6 +98,13 @@ func TestModel_IsValid(t *testing.T) {
 		model vo.Model
 		want  bool
 	}{
+		{"claude-fable-5-1 is valid", vo.ModelClaudeFable51, true},
+		{"claude-opus-5-5 is valid", vo.ModelClaudeOpus55, true},
+		{"claude-opus-5 is valid", vo.ModelClaudeOpus5, true},
+		{"claude-sonnet-5 is valid", vo.ModelClaudeSonnet5, true},
+		{"claude-fable-5 is valid", vo.ModelClaudeFable5, true},
+		{"claude-fable-1 is valid", vo.ModelClaudeFable1, true},
+		{"claude-opus-4-8 is valid", vo.ModelClaudeOpus48, true},
 		{"claude-opus-4-7 is valid", vo.ModelClaudeOpus47, true},
 		{"claude-sonnet-4 is valid", vo.ModelClaudeSonnet4, true},
 		{"claude-sonnet-4-6 is valid", vo.ModelClaudeSonnet46, true},
@@ -464,7 +471,7 @@ func TestContentType_IsMCPResultContent_ExcludesAnthropicShapes(t *testing.T) {
 }
 
 func TestDefaultModel(t *testing.T) {
-	if vo.DefaultModel != vo.ModelClaudeOpus47 {
-		t.Errorf("DefaultModel = %v, want %v", vo.DefaultModel, vo.ModelClaudeOpus47)
+	if vo.DefaultModel != vo.ModelClaudeOpus48 {
+		t.Errorf("DefaultModel = %v, want %v", vo.DefaultModel, vo.ModelClaudeOpus48)
 	}
 }

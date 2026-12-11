@@ -200,7 +200,7 @@ SELECT
     generateUUIDv4() AS request_id,
     generateUUIDv4() AS session_id,
     generateUUIDv4() AS conversation_id,
-    arrayElement(['claude-opus-4-7', 'claude-sonnet-4-7', 'gpt-4o', 'gemini-2.5-pro'], (number % 4) + 1) AS model,
+    arrayElement(['claude-opus-4-8', 'claude-sonnet-5', 'claude-haiku-4-5', 'gemini-2.5-pro'], (number % 4) + 1) AS model,
     100 + rand() % 2000 AS input_tokens,
     200 + rand() % 4000 AS output_tokens,
     300 + rand() % 6000 AS total_tokens,
