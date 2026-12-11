@@ -295,7 +295,7 @@ services:
   #----------------------------------------------------------------------------------------------
   tfo-agent:
     platform: linux/amd64
-    image: telemetryflow/telemetryflow-agent:${TFO_AGENT_VERSION:-1.2.0}
+    image: telemetryflow/telemetryflow-agent:${TFO_AGENT_VERSION:-1.2.1}
     container_name: ${CONTAINER_TFO_AGENT:-telemetryflow_mcp_tfo_agent}
     hostname: ${TFO_AGENT_HOSTNAME:-tfo-agent-mcp}
     restart: unless-stopped

@@ -1,6 +1,6 @@
 // Package logging provides request/response logging middleware.
 //
-// TelemetryFlow GO MCP Server - Community Enterprise Observability Platform
+// TelemetryFlow GO MCP Server - AI-Powered Observability & Incident Response Management (IRM) Platform
 // Copyright (c) 2024-2026 Telemetri Data Indonesia. All rights reserved.
 // Open Source Software built by Telemetri Data Indonesia.
 //

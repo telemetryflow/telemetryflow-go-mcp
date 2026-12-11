@@ -51,10 +51,10 @@ FROM alpine:3.23
 # TelemetryFlow Metadata Labels (OCI Image Spec)
 # =============================================================================
 LABEL org.opencontainers.image.title="TelemetryFlow GO MCP Server" \
-    org.opencontainers.image.description="Enterprise MCP (Model Context Protocol) server for AI-powered observability - Community Enterprise Observability Platform (CEOP)" \
+    org.opencontainers.image.description="Enterprise MCP (Model Context Protocol) server for AI-powered observability - AI-Powered Observability & Incident Response Management (IRM) Platform" \
     org.opencontainers.image.version="1.2.0" \
     org.opencontainers.image.vendor="TelemetryFlow" \
-    org.opencontainers.image.authors="Telemetri Data Indonesia <support@devopscorner.id>" \
+    org.opencontainers.image.authors="Telemetri Data Indonesia <support@telemetryflow.id>" \
     org.opencontainers.image.url="https://telemetryflow.id" \
     org.opencontainers.image.documentation="https://docs.telemetryflow.id" \
     org.opencontainers.image.source="https://github.com/telemetryflow/telemetryflow-go-mcp" \
