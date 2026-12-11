@@ -265,6 +265,12 @@ jobs:
           CHANGELOG_DATE=$(date '+%a %b %d %Y')
 
           cat > rpmbuild/SPECS/${{ env.BINARY_NAME }}.spec << EOF
+          # Go binaries carry no useful RPM debuginfo, and cross-arch strip cannot
+          # process a foreign-arch (e.g. aarch64) binary -> the auto -debuginfo
+          # subpackage ends up empty and rpmbuild fails on debugfiles.list.
+          # Disable the debug package (and its strip/find-debuginfo pass).
+          %global debug_package %{nil}
+
           Name:           ${{ env.BINARY_NAME }}
           Version:        ${{ needs.prepare.outputs.version }}
           Release:        1%{?dist}
