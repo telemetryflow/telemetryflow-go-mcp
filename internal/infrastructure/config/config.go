@@ -75,7 +75,8 @@ type ServerConfig struct {
 	Host    string `mapstructure:"host"`
 	Port    int    `mapstructure:"port"`
 
-	// Transport type: "stdio", "sse", "websocket"
+	// Transport type: "stdio", "http" (Streamable HTTP, spec 2025-03-26),
+	// "sse", "websocket"
 	Transport string `mapstructure:"transport"`
 
 	// Timeouts
@@ -83,8 +84,47 @@ type ServerConfig struct {
 	WriteTimeout    time.Duration `mapstructure:"write_timeout"`
 	ShutdownTimeout time.Duration `mapstructure:"shutdown_timeout"`
 
+	// HTTP transport (Streamable HTTP) settings
+	HTTP HTTPTransportConfig `mapstructure:"http"`
+
+	// OAuth 2.1 protected-resource settings (spec 2025-06-18)
+	OAuth OAuthServerConfig `mapstructure:"oauth"`
+
 	// Debug mode
 	Debug bool `mapstructure:"debug"`
+}
+
+// HTTPTransportConfig configures the Streamable HTTP transport.
+type HTTPTransportConfig struct {
+	// Path is the single MCP endpoint path (default "/mcp").
+	Path string `mapstructure:"path"`
+	// AllowedOrigins is the Origin allow-list; empty => loopback-only
+	// (DNS-rebinding protection), a single "*" disables the check.
+	AllowedOrigins []string `mapstructure:"allowed_origins"`
+	// EnableGETStream allows server->client SSE streams via GET.
+	EnableGETStream bool `mapstructure:"enable_get_stream"`
+	// SessionTTL expires idle transport sessions.
+	SessionTTL time.Duration `mapstructure:"session_ttl"`
+	// MaxBodyBytes caps a single request body (default 10 MiB).
+	MaxBodyBytes int64 `mapstructure:"max_body_bytes"`
+}
+
+// OAuthServerConfig configures the MCP OAuth 2.1 Resource Server.
+type OAuthServerConfig struct {
+	// Enabled turns bearer-token authorization on (default false).
+	Enabled bool `mapstructure:"enabled"`
+	// ResourceURI is this server's canonical identifier / RFC 8707 resource.
+	ResourceURI string `mapstructure:"resource_uri"`
+	// AuthorizationServers are advertised in the protected-resource metadata.
+	AuthorizationServers []string `mapstructure:"authorization_servers"`
+	// Audience is the expected token audience (RFC 8707 resource binding).
+	Audience string `mapstructure:"audience"`
+	// JWKSURL is an optional JWKS endpoint for a custom JWT validator.
+	JWKSURL string `mapstructure:"jwks_url"`
+	// ScopesSupported is advertised in the metadata document.
+	ScopesSupported []string `mapstructure:"scopes_supported"`
+	// StaticTokens maps opaque dev tokens -> subject (development only).
+	StaticTokens map[string]string `mapstructure:"static_tokens"`
 }
 
 // ClaudeConfig holds Claude API configuration
@@ -176,7 +216,18 @@ func DefaultConfig() *Config {
 			ReadTimeout:     30 * time.Second,
 			WriteTimeout:    30 * time.Second,
 			ShutdownTimeout: 10 * time.Second,
-			Debug:           false,
+			HTTP: HTTPTransportConfig{
+				Path:            "/mcp",
+				AllowedOrigins:  []string{},
+				EnableGETStream: true,
+				SessionTTL:      30 * time.Minute,
+				MaxBodyBytes:    10 * 1024 * 1024,
+			},
+			OAuth: OAuthServerConfig{
+				Enabled:         false,
+				ScopesSupported: []string{"mcp"},
+			},
+			Debug: false,
 		},
 		Claude: ClaudeConfig{
 			BaseURL:        "https://api.anthropic.com",
@@ -331,6 +382,16 @@ func bindEnvVars(v *viper.Viper) {
 	_ = v.BindEnv("server.transport", "TELEMETRYFLOW_MCP_SERVER_TRANSPORT")
 	_ = v.BindEnv("server.debug", "TELEMETRYFLOW_MCP_DEBUG")
 
+	// HTTP transport (Streamable HTTP)
+	_ = v.BindEnv("server.http.path", "TELEMETRYFLOW_MCP_HTTP_PATH")
+	_ = v.BindEnv("server.http.enable_get_stream", "TELEMETRYFLOW_MCP_HTTP_ENABLE_GET_STREAM")
+
+	// OAuth 2.1 protected resource
+	_ = v.BindEnv("server.oauth.enabled", "TELEMETRYFLOW_MCP_OAUTH_ENABLED")
+	_ = v.BindEnv("server.oauth.resource_uri", "TELEMETRYFLOW_MCP_OAUTH_RESOURCE_URI")
+	_ = v.BindEnv("server.oauth.audience", "TELEMETRYFLOW_MCP_OAUTH_AUDIENCE")
+	_ = v.BindEnv("server.oauth.jwks_url", "TELEMETRYFLOW_MCP_OAUTH_JWKS_URL")
+
 	// Logging
 	_ = v.BindEnv("logging.level", "TELEMETRYFLOW_MCP_LOG_LEVEL")
 	_ = v.BindEnv("logging.format", "TELEMETRYFLOW_MCP_LOG_FORMAT")
@@ -373,9 +434,11 @@ func (c *Config) Validate() error {
 		return errors.New("server.port must be between 1 and 65535")
 	}
 
-	validTransports := map[string]bool{"stdio": true, "sse": true, "websocket": true}
+	validTransports := map[string]bool{
+		"stdio": true, "http": true, "streamable-http": true, "sse": true, "websocket": true,
+	}
 	if !validTransports[c.Server.Transport] {
-		return errors.New("server.transport must be 'stdio', 'sse', or 'websocket'")
+		return errors.New("server.transport must be 'stdio', 'http', 'streamable-http', 'sse', or 'websocket'")
 	}
 
 	if c.Claude.MaxTokens < 1 {

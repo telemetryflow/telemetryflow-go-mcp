@@ -36,6 +36,7 @@ import (
 	"github.com/telemetryflow/telemetryflow-go-mcp/internal/domain/aggregates"
 	vo "github.com/telemetryflow/telemetryflow-go-mcp/internal/domain/valueobjects"
 	"github.com/telemetryflow/telemetryflow-go-mcp/internal/infrastructure/config"
+	"github.com/telemetryflow/telemetryflow-go-mcp/internal/presentation/transport/streamhttp"
 )
 
 // Server errors
@@ -110,9 +111,51 @@ func (s *Server) Run(ctx context.Context) error {
 	switch s.config.Server.Transport {
 	case "stdio":
 		return s.runStdio(ctx)
+	case "http", "streamable-http":
+		return s.runHTTP(ctx)
 	default:
 		return ErrInvalidTransport
 	}
+}
+
+// runHTTP runs the server using the MCP Streamable HTTP transport. It reuses the
+// existing handleRequest pipeline via a message-handler closure, so JSON-RPC
+// dispatch is not duplicated.
+func (s *Server) runHTTP(ctx context.Context) error {
+	msgHandler := func(reqCtx context.Context, msg []byte) ([]byte, error) {
+		resp, err := s.handleRequest(reqCtx, msg)
+		if err != nil {
+			return nil, err
+		}
+		if resp == nil {
+			return nil, nil // notification: no response
+		}
+		return json.Marshal(resp)
+	}
+
+	addr := fmt.Sprintf("%s:%d", s.config.Server.Host, s.config.Server.Port)
+	httpCfg := streamhttp.Config{
+		Addr:            addr,
+		Path:            s.config.Server.HTTP.Path,
+		AllowedOrigins:  s.config.Server.HTTP.AllowedOrigins,
+		EnableGETStream: s.config.Server.HTTP.EnableGETStream,
+		MaxBodyBytes:    s.config.Server.HTTP.MaxBodyBytes,
+		SessionTTL:      s.config.Server.HTTP.SessionTTL,
+		ReadTimeout:     s.config.Server.ReadTimeout,
+		ShutdownTimeout: s.config.Server.ShutdownTimeout,
+		OAuth: streamhttp.OAuthConfig{
+			Enabled:              s.config.Server.OAuth.Enabled,
+			ResourceURI:          s.config.Server.OAuth.ResourceURI,
+			AuthorizationServers: s.config.Server.OAuth.AuthorizationServers,
+			Audience:             s.config.Server.OAuth.Audience,
+			JWKSURL:              s.config.Server.OAuth.JWKSURL,
+			ScopesSupported:      s.config.Server.OAuth.ScopesSupported,
+			StaticTokens:         s.config.Server.OAuth.StaticTokens,
+		},
+	}
+
+	httpSrv := streamhttp.New(httpCfg, s.logger, msgHandler)
+	return httpSrv.Run(ctx)
 }
 
 // Stop stops the server
