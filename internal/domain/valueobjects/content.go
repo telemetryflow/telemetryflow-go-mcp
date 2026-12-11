@@ -36,8 +36,16 @@ var (
 type ContentType string
 
 const (
-	ContentTypeText       ContentType = "text"
-	ContentTypeImage      ContentType = "image"
+	ContentTypeText  ContentType = "text"
+	ContentTypeImage ContentType = "image"
+	// ContentTypeAudio is the MCP audio content type (spec 2025-03-26).
+	ContentTypeAudio ContentType = "audio"
+	// ContentTypeResource is an embedded resource in a tool/prompt result (MCP).
+	ContentTypeResource ContentType = "resource"
+	// ContentTypeResourceLink references a resource by URI (spec 2025-06-18).
+	ContentTypeResourceLink ContentType = "resource_link"
+	// ContentTypeToolUse and ContentTypeToolResult are Anthropic Messages API
+	// content shapes (not MCP wire types); retained for the Claude client mapping.
 	ContentTypeToolUse    ContentType = "tool_use"
 	ContentTypeToolResult ContentType = "tool_result"
 )
@@ -45,7 +53,20 @@ const (
 // IsValid checks if the content type is valid
 func (c ContentType) IsValid() bool {
 	switch c {
-	case ContentTypeText, ContentTypeImage, ContentTypeToolUse, ContentTypeToolResult:
+	case ContentTypeText, ContentTypeImage, ContentTypeAudio,
+		ContentTypeResource, ContentTypeResourceLink,
+		ContentTypeToolUse, ContentTypeToolResult:
+		return true
+	}
+	return false
+}
+
+// IsMCPResultContent reports whether the type is a valid MCP tool/prompt
+// result content type (excludes the Anthropic-API-only shapes).
+func (c ContentType) IsMCPResultContent() bool {
+	switch c {
+	case ContentTypeText, ContentTypeImage, ContentTypeAudio,
+		ContentTypeResource, ContentTypeResourceLink:
 		return true
 	}
 	return false

@@ -20,7 +20,10 @@ package handlers
 
 import (
 	"context"
+	"encoding/base64"
 	"errors"
+	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/telemetryflow/telemetryflow-go-mcp/internal/application/commands"
@@ -264,6 +267,52 @@ func (h *ToolHandler) HandleGetTool(ctx context.Context, query *queries.GetToolQ
 	return tool, nil
 }
 
+// DefaultPageLimit is the page size used when a list request omits a limit.
+const DefaultPageLimit = 100
+
+// EncodeCursor encodes a zero-based offset into an opaque list cursor.
+func EncodeCursor(offset int) string {
+	return base64.StdEncoding.EncodeToString([]byte(strconv.Itoa(offset)))
+}
+
+// DecodeCursor decodes an opaque list cursor back into an offset. An empty
+// cursor decodes to offset 0 (first page).
+func DecodeCursor(cursor string) (int, error) {
+	if cursor == "" {
+		return 0, nil
+	}
+	raw, err := base64.StdEncoding.DecodeString(cursor)
+	if err != nil {
+		return 0, fmt.Errorf("invalid cursor: %w", err)
+	}
+	offset, err := strconv.Atoi(string(raw))
+	if err != nil || offset < 0 {
+		return 0, fmt.Errorf("invalid cursor: %q", cursor)
+	}
+	return offset, nil
+}
+
+// Paginate returns the slice page starting at cursor with up to limit items,
+// plus the next cursor. The next cursor is empty when the returned page is the
+// last one. A nil/empty result with an empty next cursor means the end.
+func Paginate[T any](items []T, cursor string, limit int) ([]T, string, error) {
+	if limit <= 0 {
+		limit = DefaultPageLimit
+	}
+	offset, err := DecodeCursor(cursor)
+	if err != nil {
+		return nil, "", err
+	}
+	if offset >= len(items) {
+		return []T{}, "", nil
+	}
+	end := offset + limit
+	if end >= len(items) {
+		return items[offset:], "", nil
+	}
+	return items[offset:end], EncodeCursor(end), nil
+}
+
 // ToolListResult represents the result of listing tools
 type ToolListResult struct {
 	Tools      []*entities.Tool
@@ -289,14 +338,15 @@ func (h *ToolHandler) HandleListTools(ctx context.Context, query *queries.ListTo
 		return nil, err
 	}
 
-	// Apply pagination if needed
-	if query.Limit > 0 && len(tools) > query.Limit {
-		tools = tools[:query.Limit]
+	// Apply opaque cursor pagination.
+	page, next, err := Paginate(tools, query.Cursor, query.Limit)
+	if err != nil {
+		return nil, err
 	}
 
 	return &ToolListResult{
-		Tools:      tools,
-		NextCursor: "", // Pagination cursor implementation
+		Tools:      page,
+		NextCursor: next,
 	}, nil
 }
 

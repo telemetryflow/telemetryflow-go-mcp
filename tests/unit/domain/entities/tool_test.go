@@ -1,7 +1,9 @@
 package entities_test
 
 import (
+	"encoding/json"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -397,8 +399,111 @@ func TestNewResourceToolResult(t *testing.T) {
 		t.Errorf("Expected type 'resource', got '%s'", result.Content[0].Type)
 	}
 
-	if result.Content[0].URI != "file:///test" {
-		t.Errorf("Expected URI 'file:///test', got '%s'", result.Content[0].URI)
+	// MCP embedded resource nests contents under `resource`.
+	if result.Content[0].Resource == nil {
+		t.Fatal("Expected embedded Resource to be set")
+	}
+	if result.Content[0].Resource.URI != "file:///test" {
+		t.Errorf("Expected resource URI 'file:///test', got '%s'", result.Content[0].Resource.URI)
+	}
+	if result.Content[0].Resource.Text != "content" {
+		t.Errorf("Expected resource text 'content', got '%s'", result.Content[0].Resource.Text)
+	}
+	if result.Content[0].Resource.MimeType != "text/plain" {
+		t.Errorf("Expected resource mimeType 'text/plain', got '%s'", result.Content[0].Resource.MimeType)
+	}
+}
+
+func TestNewAudioToolResult(t *testing.T) {
+	result := entities.NewAudioToolResult("YXVkaW8=", "audio/wav")
+	if result.IsError {
+		t.Error("Audio result should not be an error")
+	}
+	if result.Content[0].Type != "audio" {
+		t.Errorf("Expected type 'audio', got '%s'", result.Content[0].Type)
+	}
+	if result.Content[0].Data != "YXVkaW8=" || result.Content[0].MimeType != "audio/wav" {
+		t.Errorf("Unexpected audio content: %+v", result.Content[0])
+	}
+}
+
+func TestNewResourceLinkToolResult(t *testing.T) {
+	result := entities.NewResourceLinkToolResult("file:///log.txt", "log", "text/plain")
+	if result.Content[0].Type != "resource_link" {
+		t.Errorf("Expected type 'resource_link', got '%s'", result.Content[0].Type)
+	}
+	if result.Content[0].URI != "file:///log.txt" || result.Content[0].Name != "log" {
+		t.Errorf("Unexpected resource_link content: %+v", result.Content[0])
+	}
+}
+
+func TestNewStructuredToolResult(t *testing.T) {
+	result := entities.NewStructuredToolResult("ok", map[string]interface{}{"count": 3})
+	if result.Content[0].Type != "text" || result.Content[0].Text != "ok" {
+		t.Errorf("Expected a text content block, got %+v", result.Content[0])
+	}
+	sc, ok := result.StructuredContent.(map[string]interface{})
+	if !ok || sc["count"] != 3 {
+		t.Errorf("Expected structuredContent count=3, got %+v", result.StructuredContent)
+	}
+
+	data, err := json.Marshal(result)
+	if err != nil {
+		t.Fatalf("marshal failed: %v", err)
+	}
+	if !strings.Contains(string(data), `"structuredContent"`) {
+		t.Errorf("Expected structuredContent in JSON, got %s", data)
+	}
+}
+
+func TestTool_Title(t *testing.T) {
+	name, _ := vo.NewToolName("t1")
+	desc, _ := vo.NewToolDescription("desc one two")
+	tool, _ := entities.NewTool(name, desc, nil)
+	tool.SetTitle("Friendly Title")
+	if tool.Title() != "Friendly Title" {
+		t.Errorf("Expected title 'Friendly Title', got '%s'", tool.Title())
+	}
+	if tool.ToMCPTool()["title"] != "Friendly Title" {
+		t.Error("Expected title in ToMCPTool output")
+	}
+}
+
+func TestTool_Annotations_And_OutputSchema(t *testing.T) {
+	name, _ := vo.NewToolName("t2")
+	desc, _ := vo.NewToolDescription("desc one two")
+	tool, _ := entities.NewTool(name, desc, nil)
+
+	ro := true
+	tool.SetAnnotations(&entities.ToolAnnotations{Title: "Read", ReadOnlyHint: &ro})
+	tool.SetOutputSchema(&entities.JSONSchema{Type: "object"})
+
+	mcp := tool.ToMCPTool()
+	ann, ok := mcp["annotations"].(*entities.ToolAnnotations)
+	if !ok || ann.ReadOnlyHint == nil || !*ann.ReadOnlyHint {
+		t.Errorf("Expected readOnlyHint=true annotation, got %+v", mcp["annotations"])
+	}
+	if mcp["outputSchema"] == nil {
+		t.Error("Expected outputSchema in ToMCPTool output")
+	}
+
+	// Unset hints must be omitted from JSON, not serialized as false.
+	data, _ := json.Marshal(ann)
+	if strings.Contains(string(data), "destructiveHint") {
+		t.Errorf("Unset hint should be omitted, got %s", data)
+	}
+}
+
+func TestTool_Meta(t *testing.T) {
+	name, _ := vo.NewToolName("t3")
+	desc, _ := vo.NewToolDescription("desc one two")
+	tool, _ := entities.NewTool(name, desc, nil)
+	tool.SetMeta("origin", "unit-test")
+	if tool.Meta()["origin"] != "unit-test" {
+		t.Error("Expected _meta origin to be set")
+	}
+	if _, ok := tool.ToMCPTool()["_meta"]; !ok {
+		t.Error("Expected _meta in ToMCPTool output")
 	}
 }
 

@@ -335,6 +335,11 @@ func (s *Server) handlePing(ctx context.Context) (interface{}, error) {
 	return map[string]interface{}{}, nil
 }
 
+// ListParams represents common list-request parameters (pagination).
+type ListParams struct {
+	Cursor string `json:"cursor,omitempty"`
+}
+
 // handleToolsList handles tools/list request
 func (s *Server) handleToolsList(ctx context.Context, params json.RawMessage) (interface{}, error) {
 	s.mu.RLock()
@@ -345,9 +350,17 @@ func (s *Server) handleToolsList(ctx context.Context, params json.RawMessage) (i
 		return nil, &MCPError{Code: vo.ErrorCodeInternalError, Message: "Session not initialized"}
 	}
 
+	var lp ListParams
+	if len(params) > 0 {
+		if err := json.Unmarshal(params, &lp); err != nil {
+			return nil, &MCPError{Code: vo.ErrorCodeInvalidParams, Message: "Invalid params"}
+		}
+	}
+
 	query := &queries.ListToolsQuery{
 		SessionID:   session.ID(),
 		EnabledOnly: true,
+		Cursor:      lp.Cursor,
 	}
 
 	result, err := s.toolHandler.HandleListTools(ctx, query)
@@ -403,15 +416,30 @@ func (s *Server) handleResourcesList(ctx context.Context, params json.RawMessage
 		return nil, &MCPError{Code: vo.ErrorCodeInternalError, Message: "Session not initialized"}
 	}
 
-	resources := session.ListResources()
-	result := make([]map[string]interface{}, len(resources))
-	for i, r := range resources {
+	var lp ListParams
+	if len(params) > 0 {
+		if err := json.Unmarshal(params, &lp); err != nil {
+			return nil, &MCPError{Code: vo.ErrorCodeInvalidParams, Message: "Invalid params"}
+		}
+	}
+
+	page, next, err := handlers.Paginate(session.ListResources(), lp.Cursor, 0)
+	if err != nil {
+		return nil, &MCPError{Code: vo.ErrorCodeInvalidParams, Message: err.Error()}
+	}
+
+	result := make([]map[string]interface{}, len(page))
+	for i, r := range page {
 		result[i] = r.ToMCPResource()
 	}
 
-	return map[string]interface{}{
+	out := map[string]interface{}{
 		"resources": result,
-	}, nil
+	}
+	if next != "" {
+		out["nextCursor"] = next
+	}
+	return out, nil
 }
 
 // ResourceReadParams represents resources/read request parameters
@@ -459,15 +487,30 @@ func (s *Server) handlePromptsList(ctx context.Context, params json.RawMessage) 
 		return nil, &MCPError{Code: vo.ErrorCodeInternalError, Message: "Session not initialized"}
 	}
 
-	prompts := session.ListPrompts()
-	result := make([]map[string]interface{}, len(prompts))
-	for i, p := range prompts {
+	var lp ListParams
+	if len(params) > 0 {
+		if err := json.Unmarshal(params, &lp); err != nil {
+			return nil, &MCPError{Code: vo.ErrorCodeInvalidParams, Message: "Invalid params"}
+		}
+	}
+
+	page, next, err := handlers.Paginate(session.ListPrompts(), lp.Cursor, 0)
+	if err != nil {
+		return nil, &MCPError{Code: vo.ErrorCodeInvalidParams, Message: err.Error()}
+	}
+
+	result := make([]map[string]interface{}, len(page))
+	for i, p := range page {
 		result[i] = p.ToMCPPrompt()
 	}
 
-	return map[string]interface{}{
+	out := map[string]interface{}{
 		"prompts": result,
-	}, nil
+	}
+	if next != "" {
+		out["nextCursor"] = next
+	}
+	return out, nil
 }
 
 // PromptGetParams represents prompts/get request parameters

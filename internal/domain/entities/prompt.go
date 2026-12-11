@@ -28,9 +28,11 @@ import (
 // Prompt represents an MCP prompt entity
 type Prompt struct {
 	name        vo.ToolName // Reusing ToolName validation as prompt names follow same pattern
+	title       string
 	description string
 	arguments   []*PromptArgument
 	generator   PromptGenerator
+	meta        map[string]interface{}
 	createdAt   time.Time
 	updatedAt   time.Time
 	metadata    map[string]interface{}
@@ -93,6 +95,31 @@ func (p *Prompt) Description() string {
 // SetDescription sets the prompt description
 func (p *Prompt) SetDescription(description string) {
 	p.description = description
+	p.updatedAt = time.Now().UTC()
+}
+
+// Title returns the human-facing display title.
+func (p *Prompt) Title() string {
+	return p.title
+}
+
+// SetTitle sets the human-facing display title.
+func (p *Prompt) SetTitle(title string) {
+	p.title = title
+	p.updatedAt = time.Now().UTC()
+}
+
+// Meta returns the `_meta` passthrough map.
+func (p *Prompt) Meta() map[string]interface{} {
+	return p.meta
+}
+
+// SetMeta sets a `_meta` key/value.
+func (p *Prompt) SetMeta(key string, value interface{}) {
+	if p.meta == nil {
+		p.meta = make(map[string]interface{})
+	}
+	p.meta[key] = value
 	p.updatedAt = time.Now().UTC()
 }
 
@@ -216,8 +243,16 @@ func (p *Prompt) ToMCPPrompt() map[string]interface{} {
 		"name": p.name.String(),
 	}
 
+	if p.title != "" {
+		result["title"] = p.title
+	}
+
 	if p.description != "" {
 		result["description"] = p.description
+	}
+
+	if len(p.meta) > 0 {
+		result["_meta"] = p.meta
 	}
 
 	if len(p.arguments) > 0 {

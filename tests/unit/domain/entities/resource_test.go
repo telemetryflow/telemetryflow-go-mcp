@@ -200,3 +200,17 @@ func TestResource_UpdatedAt(t *testing.T) {
 	r.SetName("Updated")
 	assert.True(t, r.UpdatedAt().After(before))
 }
+
+func TestResource_TitleAndMeta(t *testing.T) {
+	uri, _ := vo.NewResourceURI("file:///test")
+	r, _ := entities.NewResource(uri, "Test")
+	r.SetTitle("Display Title")
+	r.SetMeta("source", "unit")
+
+	assert.Equal(t, "Display Title", r.Title())
+	assert.Equal(t, "unit", r.Meta()["source"])
+
+	mcp := r.ToMCPResource()
+	assert.Equal(t, "Display Title", mcp["title"])
+	assert.NotNil(t, mcp["_meta"])
+}

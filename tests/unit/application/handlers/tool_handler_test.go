@@ -652,3 +652,55 @@ func TestExecuteToolWithContext_Timeout(t *testing.T) {
 	_ = result
 	_ = err
 }
+
+func TestPaginate_FirstPageAndNextCursor(t *testing.T) {
+	items := []int{0, 1, 2, 3, 4}
+	page, next, err := handlers.Paginate(items, "", 2)
+	assert.NoError(t, err)
+	assert.Equal(t, []int{0, 1}, page)
+	assert.NotEmpty(t, next, "more items remain, expected a next cursor")
+
+	// Second page via returned cursor.
+	page2, next2, err := handlers.Paginate(items, next, 2)
+	assert.NoError(t, err)
+	assert.Equal(t, []int{2, 3}, page2)
+	assert.NotEmpty(t, next2)
+
+	// Final page: no next cursor.
+	page3, next3, err := handlers.Paginate(items, next2, 2)
+	assert.NoError(t, err)
+	assert.Equal(t, []int{4}, page3)
+	assert.Empty(t, next3, "last page must not return a next cursor")
+}
+
+func TestPaginate_LimitExactMultipleEndsCleanly(t *testing.T) {
+	items := []int{1, 2}
+	page, next, err := handlers.Paginate(items, "", 2)
+	assert.NoError(t, err)
+	assert.Equal(t, []int{1, 2}, page)
+	assert.Empty(t, next, "a page covering the tail must not emit a next cursor")
+}
+
+func TestPaginate_OffsetPastEndReturnsEmpty(t *testing.T) {
+	cursor := handlers.EncodeCursor(10)
+	page, next, err := handlers.Paginate([]int{1, 2}, cursor, 5)
+	assert.NoError(t, err)
+	assert.Empty(t, page)
+	assert.Empty(t, next)
+}
+
+func TestPaginate_InvalidCursor(t *testing.T) {
+	_, _, err := handlers.Paginate([]int{1, 2}, "!!!not-base64!!!", 2)
+	assert.Error(t, err)
+}
+
+func TestEncodeDecodeCursor_RoundTrip(t *testing.T) {
+	c := handlers.EncodeCursor(42)
+	got, err := handlers.DecodeCursor(c)
+	assert.NoError(t, err)
+	assert.Equal(t, 42, got)
+
+	zero, err := handlers.DecodeCursor("")
+	assert.NoError(t, err)
+	assert.Equal(t, 0, zero)
+}

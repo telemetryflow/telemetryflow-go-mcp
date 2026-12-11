@@ -437,6 +437,32 @@ func TestResourceURI(t *testing.T) {
 	})
 }
 
+func TestContentType_MCP2025Types(t *testing.T) {
+	// New MCP content types introduced in 2025 spec revisions.
+	for _, ct := range []vo.ContentType{vo.ContentTypeAudio, vo.ContentTypeResource, vo.ContentTypeResourceLink} {
+		if !ct.IsValid() {
+			t.Errorf("%q should be valid", ct)
+		}
+		if !ct.IsMCPResultContent() {
+			t.Errorf("%q should be a valid MCP result content type", ct)
+		}
+	}
+}
+
+func TestContentType_IsMCPResultContent_ExcludesAnthropicShapes(t *testing.T) {
+	// tool_use / tool_result are Anthropic-API shapes, not MCP wire types.
+	if vo.ContentTypeToolUse.IsMCPResultContent() {
+		t.Error("tool_use must not be an MCP result content type")
+	}
+	if vo.ContentTypeToolResult.IsMCPResultContent() {
+		t.Error("tool_result must not be an MCP result content type")
+	}
+	// but they remain generally valid for the Claude client mapping.
+	if !vo.ContentTypeToolUse.IsValid() || !vo.ContentTypeToolResult.IsValid() {
+		t.Error("tool_use/tool_result should still be valid content types")
+	}
+}
+
 func TestDefaultModel(t *testing.T) {
 	if vo.DefaultModel != vo.ModelClaudeOpus47 {
 		t.Errorf("DefaultModel = %v, want %v", vo.DefaultModel, vo.ModelClaudeOpus47)

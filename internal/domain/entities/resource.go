@@ -29,9 +29,11 @@ import (
 type Resource struct {
 	uri         vo.ResourceURI
 	name        string
+	title       string
 	description string
 	mimeType    vo.MimeType
 	annotations *ResourceAnnotations
+	meta        map[string]interface{}
 	reader      ResourceReader
 	isTemplate  bool
 	uriTemplate string
@@ -98,6 +100,31 @@ func (r *Resource) Name() string {
 // SetName sets the resource name
 func (r *Resource) SetName(name string) {
 	r.name = name
+	r.updatedAt = time.Now().UTC()
+}
+
+// Title returns the human-facing display title.
+func (r *Resource) Title() string {
+	return r.title
+}
+
+// SetTitle sets the human-facing display title.
+func (r *Resource) SetTitle(title string) {
+	r.title = title
+	r.updatedAt = time.Now().UTC()
+}
+
+// Meta returns the `_meta` passthrough map.
+func (r *Resource) Meta() map[string]interface{} {
+	return r.meta
+}
+
+// SetMeta sets a `_meta` key/value.
+func (r *Resource) SetMeta(key string, value interface{}) {
+	if r.meta == nil {
+		r.meta = make(map[string]interface{})
+	}
+	r.meta[key] = value
 	r.updatedAt = time.Now().UTC()
 }
 
@@ -200,6 +227,9 @@ func (r *Resource) ToMCPResource() map[string]interface{} {
 		result["uri"] = r.uri.String()
 	}
 
+	if r.title != "" {
+		result["title"] = r.title
+	}
 	if r.description != "" {
 		result["description"] = r.description
 	}
@@ -208,6 +238,9 @@ func (r *Resource) ToMCPResource() map[string]interface{} {
 	}
 	if r.annotations != nil {
 		result["annotations"] = r.annotations
+	}
+	if len(r.meta) > 0 {
+		result["_meta"] = r.meta
 	}
 
 	return result

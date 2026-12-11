@@ -165,6 +165,20 @@ func TestPrompt_ToMCPPrompt_NoDescription(t *testing.T) {
 	assert.False(t, hasDesc)
 }
 
+func TestPrompt_TitleAndMeta(t *testing.T) {
+	pn, _ := vo.NewToolName("titled")
+	p, _ := entities.NewPrompt(pn, "desc")
+	p.SetTitle("Nice Prompt")
+	p.SetMeta("k", "v")
+
+	assert.Equal(t, "Nice Prompt", p.Title())
+	assert.Equal(t, "v", p.Meta()["k"])
+
+	mcp := p.ToMCPPrompt()
+	assert.Equal(t, "Nice Prompt", mcp["title"])
+	assert.NotNil(t, mcp["_meta"])
+}
+
 func TestPrompt_ToJSON(t *testing.T) {
 	p := createTestPrompt(t, "json_prompt")
 	data, err := p.ToJSON()
