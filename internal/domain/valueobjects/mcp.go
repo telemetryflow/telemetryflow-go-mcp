@@ -204,6 +204,39 @@ type MCPProtocolVersion struct {
 // Current MCP protocol version
 const CurrentMCPProtocolVersion = "2025-11-25"
 
+// SupportedProtocolVersions lists every MCP protocol revision this server can
+// speak, newest first. CurrentMCPProtocolVersion MUST appear in this list.
+var SupportedProtocolVersions = []string{
+	"2025-11-25",
+	"2025-06-18",
+	"2025-03-26",
+	"2024-11-05",
+}
+
+// IsSupportedProtocolVersion reports whether v is a protocol revision this
+// server can negotiate.
+func IsSupportedProtocolVersion(v string) bool {
+	for _, sv := range SupportedProtocolVersions {
+		if sv == v {
+			return true
+		}
+	}
+	return false
+}
+
+// NegotiateProtocolVersion applies MCP initialize version negotiation: an empty
+// request or an unsupported revision resolves to the server's current (latest)
+// version; a supported revision is echoed back so both peers agree on it.
+func NegotiateProtocolVersion(requested string) string {
+	if requested == "" {
+		return CurrentMCPProtocolVersion
+	}
+	if IsSupportedProtocolVersion(requested) {
+		return requested
+	}
+	return CurrentMCPProtocolVersion
+}
+
 // NewMCPProtocolVersion creates a new MCPProtocolVersion
 func NewMCPProtocolVersion(value string) MCPProtocolVersion {
 	if value == "" {

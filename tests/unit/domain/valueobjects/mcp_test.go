@@ -100,6 +100,33 @@ func TestMCPProtocolVersion(t *testing.T) {
 	assert.False(t, v3.IsLatest())
 }
 
+func TestSupportedProtocolVersions(t *testing.T) {
+	// The current/latest version MUST be advertised as supported.
+	assert.True(t, vo.IsSupportedProtocolVersion(vo.CurrentMCPProtocolVersion))
+	assert.Contains(t, vo.SupportedProtocolVersions, vo.CurrentMCPProtocolVersion)
+	// Newest first.
+	assert.Equal(t, vo.CurrentMCPProtocolVersion, vo.SupportedProtocolVersions[0])
+
+	assert.True(t, vo.IsSupportedProtocolVersion("2024-11-05"))
+	assert.True(t, vo.IsSupportedProtocolVersion("2025-06-18"))
+	assert.False(t, vo.IsSupportedProtocolVersion("2023-01-01"))
+	assert.False(t, vo.IsSupportedProtocolVersion(""))
+}
+
+func TestNegotiateProtocolVersion(t *testing.T) {
+	// Empty request resolves to the server's latest version.
+	assert.Equal(t, vo.CurrentMCPProtocolVersion, vo.NegotiateProtocolVersion(""))
+
+	// A supported revision is echoed back verbatim (both peers agree on it).
+	assert.Equal(t, "2024-11-05", vo.NegotiateProtocolVersion("2024-11-05"))
+	assert.Equal(t, "2025-06-18", vo.NegotiateProtocolVersion("2025-06-18"))
+	assert.Equal(t, vo.CurrentMCPProtocolVersion, vo.NegotiateProtocolVersion(vo.CurrentMCPProtocolVersion))
+
+	// An unsupported revision falls back to the server's latest version.
+	assert.Equal(t, vo.CurrentMCPProtocolVersion, vo.NegotiateProtocolVersion("2023-01-01"))
+	assert.Equal(t, vo.CurrentMCPProtocolVersion, vo.NegotiateProtocolVersion("9999-99-99"))
+}
+
 func TestMCPErrorCode(t *testing.T) {
 	codes := []struct {
 		code vo.MCPErrorCode

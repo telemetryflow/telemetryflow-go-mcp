@@ -98,6 +98,66 @@ func TestSessionInitialize(t *testing.T) {
 	})
 }
 
+func TestSessionProtocolNegotiation(t *testing.T) {
+	newInit := func(requested string) *aggregates.Session {
+		s := aggregates.NewSession()
+		err := s.Initialize(&aggregates.ClientInfo{Name: "c", Version: "1.0"}, requested)
+		require.NoError(t, err)
+		return s
+	}
+
+	t.Run("echoes a supported requested version", func(t *testing.T) {
+		s := newInit("2024-11-05")
+		assert.Equal(t, "2024-11-05", s.ProtocolVersion().String())
+		assert.Equal(t, "2024-11-05", s.ToInitializeResult()["protocolVersion"])
+	})
+
+	t.Run("empty request resolves to the latest version", func(t *testing.T) {
+		s := newInit("")
+		assert.Equal(t, vo.CurrentMCPProtocolVersion, s.ProtocolVersion().String())
+	})
+
+	t.Run("unsupported request falls back to the latest version", func(t *testing.T) {
+		s := newInit("1999-01-01")
+		assert.Equal(t, vo.CurrentMCPProtocolVersion, s.ProtocolVersion().String())
+	})
+}
+
+func TestSessionCapabilitiesAdvertised(t *testing.T) {
+	s := aggregates.NewSession()
+	caps := s.Capabilities()
+	require.NotNil(t, caps)
+
+	// Only advertise capabilities the server actually honors.
+	require.NotNil(t, caps.Tools)
+	assert.True(t, caps.Tools.ListChanged)
+	require.NotNil(t, caps.Resources)
+	assert.True(t, caps.Resources.Subscribe)
+	assert.True(t, caps.Resources.ListChanged)
+	require.NotNil(t, caps.Prompts)
+	assert.True(t, caps.Prompts.ListChanged)
+	require.NotNil(t, caps.Logging)
+	// completion/complete is served, so completions must be declared.
+	require.NotNil(t, caps.Completions)
+
+	// It must surface in the initialize result.
+	result := s.ToInitializeResult()
+	resultCaps, ok := result["capabilities"].(*aggregates.SessionCapabilities)
+	require.True(t, ok)
+	assert.NotNil(t, resultCaps.Completions)
+}
+
+func TestSessionResourceSubscription(t *testing.T) {
+	s := aggregates.NewSession()
+	const uri = "file:///telemetry/metrics"
+
+	require.NoError(t, s.SubscribeResource(uri))
+	assert.True(t, s.IsSubscribed(uri))
+
+	s.UnsubscribeResource(uri)
+	assert.False(t, s.IsSubscribed(uri))
+}
+
 func TestSessionMarkReady(t *testing.T) {
 	t.Run("should mark session as ready after initialization", func(t *testing.T) {
 		session := aggregates.NewSession()

@@ -87,6 +87,7 @@ type SessionCapabilities struct {
 	Resources    *ResourcesCapability   `json:"resources,omitempty"`
 	Prompts      *PromptsCapability     `json:"prompts,omitempty"`
 	Logging      *LoggingCapability     `json:"logging,omitempty"`
+	Completions  *CompletionsCapability `json:"completions,omitempty"`
 	Experimental map[string]interface{} `json:"experimental,omitempty"`
 }
 
@@ -109,6 +110,11 @@ type PromptsCapability struct {
 // LoggingCapability represents logging capability
 type LoggingCapability struct{}
 
+// CompletionsCapability represents the completions capability (argument
+// autocompletion via completion/complete). Declared as an empty object per
+// the MCP specification.
+type CompletionsCapability struct{}
+
 // NewSession creates a new Session aggregate
 func NewSession() *Session {
 	now := time.Now().UTC()
@@ -121,10 +127,11 @@ func NewSession() *Session {
 			Version: "1.3.0",
 		},
 		capabilities: &SessionCapabilities{
-			Tools:     &ToolsCapability{ListChanged: true},
-			Resources: &ResourcesCapability{Subscribe: true, ListChanged: true},
-			Prompts:   &PromptsCapability{ListChanged: true},
-			Logging:   &LoggingCapability{},
+			Tools:       &ToolsCapability{ListChanged: true},
+			Resources:   &ResourcesCapability{Subscribe: true, ListChanged: true},
+			Prompts:     &PromptsCapability{ListChanged: true},
+			Logging:     &LoggingCapability{},
+			Completions: &CompletionsCapability{},
 		},
 		tools:         make(map[string]*entities.Tool),
 		resources:     make(map[string]*entities.Resource),
@@ -182,7 +189,9 @@ func (s *Session) Initialize(clientInfo *ClientInfo, protocolVersion string) err
 	}
 
 	s.clientInfo = clientInfo
-	s.protocolVersion = vo.NewMCPProtocolVersion(protocolVersion)
+	// Negotiate: echo a supported revision, otherwise fall back to the latest
+	// version this server speaks (an empty request also resolves to latest).
+	s.protocolVersion = vo.NewMCPProtocolVersion(vo.NegotiateProtocolVersion(protocolVersion))
 	s.state = SessionStateInitializing
 	s.updatedAt = time.Now().UTC()
 

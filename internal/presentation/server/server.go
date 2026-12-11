@@ -257,6 +257,10 @@ func (s *Server) dispatchMethod(ctx context.Context, method vo.MCPMethod, params
 		return s.handleResourcesList(ctx, params)
 	case vo.MethodResourcesRead:
 		return s.handleResourcesRead(ctx, params)
+	case vo.MethodResourcesSubscribe:
+		return s.handleResourcesSubscribe(ctx, params)
+	case vo.MethodResourcesUnsubscribe:
+		return s.handleResourcesUnsubscribe(ctx, params)
 	case vo.MethodPromptsList:
 		return s.handlePromptsList(ctx, params)
 	case vo.MethodPromptsGet:
@@ -568,23 +572,10 @@ func (s *Server) sendResponse(response *JSONRPCResponse) error {
 	return err
 }
 
-// SendNotification sends a notification to the client
+// SendNotification sends a notification to the client. It delegates to the
+// concurrency-safe emitNotification writer (see notifications.go).
 func (s *Server) SendNotification(method vo.MCPMethod, params interface{}) error {
-	notification := map[string]interface{}{
-		"jsonrpc": "2.0",
-		"method":  method.String(),
-	}
-	if params != nil {
-		notification["params"] = params
-	}
-
-	data, err := json.Marshal(notification)
-	if err != nil {
-		return err
-	}
-
-	_, err = fmt.Fprintf(s.writer, "%s\n", data)
-	return err
+	return s.emitNotification(method, params)
 }
 
 // Session returns the current session
