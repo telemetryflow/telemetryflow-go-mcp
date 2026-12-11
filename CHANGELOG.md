@@ -82,6 +82,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     middleware, `/.well-known/oauth-protected-resource` (RFC 9728), RFC 8707 audience
     binding, pluggable `TokenValidator` (fail-closed; default off)
 
+### Fixed
+
+- **Model catalog sync with TFO-Platform** — `Model.IsValid()` is an allowlist, so
+  a model the Platform serves but the MCP server omitted was hard-rejected with
+  `ErrInvalidModel`. The allowlist had lagged the Platform's canonical Anthropic
+  catalog: the entire **Claude 5 family** (`claude-fable-5-1`, `claude-opus-5-5`,
+  `claude-opus-5`, `claude-sonnet-5`, `claude-fable-5`), the internal
+  `claude-fable-1`, and the global default **`claude-opus-4-8`** were all missing.
+  Added them to the `Model` constants and `IsValid()`, and refreshed the
+  `generate_response` tool's model enum/description
+- **Default model moved `claude-opus-4-7` → `claude-opus-4-8`** to match the
+  TFO-Platform global default (`claude-opus-4-7` is now a legacy/inactive id in the
+  Platform catalog but is kept valid here). Applied across `DefaultModel`, the config
+  default, the GORM/SQL `model` column defaults, `docker-compose.yaml`,
+  `.env.example`, and `configs/tfo-mcp.yaml`
+
 ### Known gaps / follow-ups
 
 - Elicitation / sampling / roots (client features needing id-correlated outbound
