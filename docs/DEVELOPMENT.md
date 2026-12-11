@@ -582,7 +582,7 @@ func TestSessionHandler_InitializeSession(t *testing.T) {
     cmd := &InitializeSessionCommand{
         ClientName:      "test-client",
         ClientVersion:   "1.0.0",
-        ProtocolVersion: "2024-11-05",
+        ProtocolVersion: "2025-11-25",
     }
 
     // Execute

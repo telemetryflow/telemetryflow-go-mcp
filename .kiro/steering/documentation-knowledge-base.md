@@ -162,7 +162,7 @@ type Session struct {
 server:
   host: "localhost"
   port: 8080
-  protocol_version: "2024-11-05"
+  protocol_version: "2025-11-25"
   # Configuration structure matches documentation
 ```
 
@@ -284,7 +284,7 @@ func (s *Session) Initialize(clientInfo ClientInfo) error {
 # Reference: docs/CONFIGURATION.md - Complete Configuration Schema
 # Ensure all configuration follows documented structure and validation rules
 mcp:
-  protocol_version: "2024-11-05" # As specified in docs/COMMANDS.md
+  protocol_version: "2025-11-25" # As specified in docs/COMMANDS.md
   capabilities: # As defined in docs/ARCHITECTURE.md
     tools: true
     resources: true

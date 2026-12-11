@@ -1,7 +1,7 @@
 # TelemetryFlow GO MCP Server Architecture
 
 - **Version:** 1.2.0
-- **MCP Protocol:** 2024-11-05
+- **MCP Protocol:** 2025-11-25
 - **Last Updated:** May 2026
 - **Status:** Production Ready
 
@@ -37,7 +37,7 @@ TelemetryFlow GO MCP Server (TFO-GO-MCP) is an enterprise-grade Model Context Pr
 - **CQRS**: Separation of read and write operations
 - **Clean Architecture**: Clear separation of concerns across layers
 - **Event-Driven**: Domain events for cross-aggregate communication
-- **Protocol Compliance**: Full MCP 2024-11-05 specification support
+- **Protocol Compliance**: Full MCP 2025-11-25 specification support
 
 ---
 
@@ -341,7 +341,7 @@ graph TB
         CAP[MCPCapability<br/>tools, resources, etc]
         LEVEL[MCPLogLevel<br/>debug to emergency]
         ERR[MCPErrorCode<br/>JSON-RPC + MCP codes]
-        VER[MCPProtocolVersion<br/>2024-11-05]
+        VER[MCPProtocolVersion<br/>2025-11-25]
     end
 
     style SID fill:#FFF9C4,stroke:#F9A825
@@ -1627,7 +1627,7 @@ telemetryflow-go-mcp/
 
 | Component        | Version       | Compatibility         |
 | ---------------- | ------------- | --------------------- |
-| TFO-GO-MCP       | v1.2.0        | MCP 2024-11-05        |
+| TFO-GO-MCP       | v1.2.0        | MCP 2025-11-25        |
 | Go               | 1.26+         | Required              |
 | anthropic-sdk-go | v0.2.0-beta.3 | Claude API            |
 | OTEL SDK         | v1.43.0       | TFO ecosystem aligned |

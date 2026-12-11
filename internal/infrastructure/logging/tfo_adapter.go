@@ -142,7 +142,7 @@ func NewTFOAdapter(cfg *TFOAdapterConfig) (*TFOAdapter, error) {
 
 	// Add MCP-specific attributes
 	builder = builder.
-		WithCustomAttribute("mcp.protocol.version", "2024-11-05").
+		WithCustomAttribute("mcp.protocol.version", "2025-11-25").
 		WithCustomAttribute("mcp.server.type", "telemetryflow")
 
 	client, err := builder.Build()

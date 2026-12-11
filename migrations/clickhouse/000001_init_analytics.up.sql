@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS telemetryflow_mcp.session_analytics (
     event_type LowCardinality(String),
     client_name String,
     client_version String,
-    protocol_version String DEFAULT '2024-11-05',
+    protocol_version String DEFAULT '2025-11-25',
     duration_ms UInt64 DEFAULT 0,
     message_count UInt32 DEFAULT 0,
     tool_call_count UInt32 DEFAULT 0,

@@ -14,7 +14,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 -- Sessions Table
 CREATE TABLE IF NOT EXISTS sessions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    protocol_version VARCHAR(20) NOT NULL DEFAULT '2024-11-05',
+    protocol_version VARCHAR(20) NOT NULL DEFAULT '2025-11-25',
     state VARCHAR(20) NOT NULL DEFAULT 'created',
     client_name VARCHAR(255),
     client_version VARCHAR(50),

@@ -202,7 +202,7 @@ type MCPProtocolVersion struct {
 }
 
 // Current MCP protocol version
-const CurrentMCPProtocolVersion = "2024-11-05"
+const CurrentMCPProtocolVersion = "2025-11-25"
 
 // NewMCPProtocolVersion creates a new MCPProtocolVersion
 func NewMCPProtocolVersion(value string) MCPProtocolVersion {

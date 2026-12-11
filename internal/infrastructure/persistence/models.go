@@ -30,7 +30,7 @@ import (
 // SessionModel represents a session in the database
 type SessionModel struct {
 	ID              string         `gorm:"type:uuid;primaryKey"`
-	ProtocolVersion string         `gorm:"type:varchar(50);not null;default:'2024-11-05'"`
+	ProtocolVersion string         `gorm:"type:varchar(50);not null;default:'2025-11-25'"`
 	State           string         `gorm:"type:varchar(50);not null;index"`
 	ClientName      string         `gorm:"type:varchar(255)"`
 	ClientVersion   string         `gorm:"type:varchar(50)"`

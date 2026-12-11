@@ -10,7 +10,7 @@
 [![Version](https://img.shields.io/badge/Version-1.2.0-orange.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://golang.org/)
-[![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05-purple?logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=)](https://modelcontextprotocol.io/)
+[![MCP Protocol](https://img.shields.io/badge/MCP-2025--11--25-purple?logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=)](https://modelcontextprotocol.io/)
 [![LLM Providers](https://img.shields.io/badge/LLM-11_Providers_100%2B_Models-E1BEE7?logo=anthropic)](https://anthropic.com)
 [![TFO SDK](https://img.shields.io/badge/TFO_Go_SDK-1.2.0-blueviolet)](https://opentelemetry.io/)
 [![Architecture](https://img.shields.io/badge/Architecture-DDD%2FCQRS-success)](docs/ARCHITECTURE.md)
@@ -40,6 +40,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bumped ecosystem version references: **TFO-Agent `v1.2.0` → `v1.3.0`** and
   **TFO-Collector `v1.2.1` → `v1.4.0`** (README matrix + diagram, docker-compose
   image defaults, `.env.example`, `configs/tfo-collector.yaml`)
+- Advertised **MCP protocol version `2024-11-05` → `2025-11-25`** (current stable
+  MCP spec revision) across the `pkg/mcp` and domain constants, config default,
+  telemetry attributes, DB column defaults, and docs. Version negotiation is
+  unchanged: the server still echoes a client's requested protocolVersion, so
+  clients on `2024-11-05` remain compatible
 
 ### Added
 

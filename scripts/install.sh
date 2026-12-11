@@ -164,7 +164,7 @@ claude:
   temperature: 0.7
 
 mcp:
-  protocol_version: "2024-11-05"
+  protocol_version: "2025-11-25"
   capabilities:
     tools: true
     resources: true

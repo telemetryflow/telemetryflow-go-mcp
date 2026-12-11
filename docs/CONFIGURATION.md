@@ -250,7 +250,7 @@ claude:
 
 # MCP Protocol Configuration
 mcp:
-  protocol_version: "2024-11-05"
+  protocol_version: "2025-11-25"
   capabilities:
     tools: true
     resources: true
@@ -527,7 +527,7 @@ claude:
 ```mermaid
 flowchart TB
     subgraph MCPConfig["MCP Configuration"]
-        VERSION["protocol_version: 2024-11-05"]
+        VERSION["protocol_version: 2025-11-25"]
         subgraph Capabilities["capabilities"]
             TOOLS["tools: true"]
             RESOURCES["resources: true"]
@@ -549,7 +549,7 @@ flowchart TB
 
 | Option                   | Type   | Default      | Description                 |
 | ------------------------ | ------ | ------------ | --------------------------- |
-| `protocol_version`       | string | "2024-11-05" | MCP protocol version        |
+| `protocol_version`       | string | "2025-11-25" | MCP protocol version        |
 | `capabilities.tools`     | bool   | true         | Enable tools capability     |
 | `capabilities.resources` | bool   | true         | Enable resources capability |
 | `capabilities.prompts`   | bool   | true         | Enable prompts capability   |
@@ -561,7 +561,7 @@ flowchart TB
 
 ```yaml
 mcp:
-  protocol_version: "2024-11-05"
+  protocol_version: "2025-11-25"
   capabilities:
     tools: true
     resources: true

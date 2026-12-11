@@ -191,7 +191,7 @@ func DefaultConfig() *Config {
 			EnableBatching: false,
 		},
 		MCP: MCPConfig{
-			ProtocolVersion:        "2024-11-05",
+			ProtocolVersion:        "2025-11-25",
 			EnableTools:            true,
 			EnableResources:        true,
 			EnablePrompts:          true,

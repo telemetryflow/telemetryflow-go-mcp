@@ -131,7 +131,7 @@ func (b *BaseModel) BeforeCreate(tx *gorm.DB) error {
 // Session represents an MCP session in the database
 type Session struct {
 	ID              uuid.UUID  `gorm:"type:uuid;primary_key;default:uuid_generate_v4()" json:"id"`
-	ProtocolVersion string     `gorm:"type:varchar(20);not null;default:'2024-11-05'" json:"protocolVersion"`
+	ProtocolVersion string     `gorm:"type:varchar(20);not null;default:'2025-11-25'" json:"protocolVersion"`
 	State           string     `gorm:"type:varchar(20);not null;default:'created'" json:"state"`
 	ClientName      string     `gorm:"type:varchar(255)" json:"clientName,omitempty"`
 	ClientVersion   string     `gorm:"type:varchar(50)" json:"clientVersion,omitempty"`

@@ -16,7 +16,7 @@ This specification defines the core MCP (Model Context Protocol) server implemen
 
 ## Goals
 
-- Implement MCP Protocol 2024-11-05 compliant server
+- Implement MCP Protocol 2025-11-25 compliant server
 - Provide seamless Claude API integration with tool execution
 - Enable comprehensive observability with OpenTelemetry
 - Follow Domain-Driven Design and CQRS patterns
@@ -623,7 +623,7 @@ func (l *Logger) LogMCPResponse(ctx context.Context, method string, duration tim
 # Server Configuration
 MCP_SERVER_HOST: "localhost"
 MCP_SERVER_PORT: "8080"
-MCP_PROTOCOL_VERSION: "2024-11-05"
+MCP_PROTOCOL_VERSION: "2025-11-25"
 
 # Claude API Configuration
 ANTHROPIC_API_KEY: "sk-ant-..."
@@ -650,7 +650,7 @@ LOG_FORMAT: "json"
 server:
   host: "localhost"
   port: 8080
-  protocol_version: "2024-11-05"
+  protocol_version: "2025-11-25"
   timeout: "30s"
 
 claude:
@@ -763,7 +763,7 @@ spec:
 
 ### Functional Requirements
 
-- [ ] MCP Protocol 2024-11-05 compliance verified
+- [ ] MCP Protocol 2025-11-25 compliance verified
 - [ ] Claude API integration working with all supported models
 - [ ] All core MCP capabilities implemented (tools, resources, prompts)
 - [ ] Session management working correctly
@@ -788,7 +788,7 @@ spec:
 
 ## References
 
-- [MCP Protocol Specification 2024-11-05](https://spec.modelcontextprotocol.io/specification/)
+- [MCP Protocol Specification 2025-11-25](https://spec.modelcontextprotocol.io/specification/)
 - [Anthropic Claude API Documentation](https://docs.anthropic.com/claude/reference/)
 - [OpenTelemetry Go SDK Documentation](https://opentelemetry.io/docs/instrumentation/go/)
 - [Domain-Driven Design Patterns](https://martinfowler.com/tags/domain%20driven%20design.html)

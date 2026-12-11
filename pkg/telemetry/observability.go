@@ -111,7 +111,7 @@ func NewObservability(cfg *ObservabilityConfig) (*Observability, error) {
 		WithSignals(cfg.EnableMetrics, cfg.EnableLogs, cfg.EnableTraces).
 		WithInsecure(cfg.Insecure).
 		WithTimeout(cfg.Timeout).
-		WithCustomAttribute("mcp.protocol.version", "2024-11-05").
+		WithCustomAttribute("mcp.protocol.version", "2025-11-25").
 		WithCustomAttribute("mcp.server.type", "telemetryflow")
 
 	if cfg.UseGRPC {

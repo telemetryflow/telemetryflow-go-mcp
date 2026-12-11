@@ -292,7 +292,7 @@ erDiagram
         MCPMethod method "string"
         MCPCapability capability "string"
         MCPLogLevel log_level "enum"
-        MCPProtocolVersion protocol "2024-11-05"
+        MCPProtocolVersion protocol "2025-11-25"
         MCPErrorCode error_code "int"
     }
 ```

@@ -456,7 +456,7 @@ func SeedAPIKeys(ctx context.Context, db *gorm.DB) error {
 func SeedDemoSession(ctx context.Context, db *gorm.DB) error {
 	session := models.Session{
 		ID:              uuid.MustParse("00000000-0000-0000-0000-000000000401"),
-		ProtocolVersion: "2024-11-05",
+		ProtocolVersion: "2025-11-25",
 		State:           "ready",
 		ClientName:      "Demo Client",
 		ClientVersion:   "1.0.0",

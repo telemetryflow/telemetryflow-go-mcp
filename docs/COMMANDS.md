@@ -269,7 +269,7 @@ sequenceDiagram
   "id": 1,
   "method": "initialize",
   "params": {
-    "protocolVersion": "2024-11-05",
+    "protocolVersion": "2025-11-25",
     "capabilities": {},
     "clientInfo": {
       "name": "my-client",
@@ -286,7 +286,7 @@ sequenceDiagram
   "jsonrpc": "2.0",
   "id": 1,
   "result": {
-    "protocolVersion": "2024-11-05",
+    "protocolVersion": "2025-11-25",
     "capabilities": {
       "tools": {},
       "resources": {},
@@ -1103,7 +1103,7 @@ tfo-mcp help run
 
 ```bash
 # Initialize session
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","clientInfo":{"name":"test","version":"1.0.0"}}}' | tfo-mcp run
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","clientInfo":{"name":"test","version":"1.0.0"}}}' | tfo-mcp run
 
 # List tools
 echo '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' | tfo-mcp run

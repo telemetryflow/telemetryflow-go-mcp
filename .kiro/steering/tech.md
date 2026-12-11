@@ -39,7 +39,7 @@ Presentation → Application → Domain ← Infrastructure
 
 ## MCP Protocol
 
-- **Version**: 2024-11-05
+- **Version**: 2025-11-25
 - **Transport**: JSON-RPC 2.0 over stdio
 - **Capabilities**: Tools, Resources, Prompts, Logging
 

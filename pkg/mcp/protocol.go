@@ -25,7 +25,7 @@ import (
 
 // Protocol version
 const (
-	ProtocolVersion = "2024-11-05"
+	ProtocolVersion = "2025-11-25"
 	JSONRPCVersion  = "2.0"
 )
 

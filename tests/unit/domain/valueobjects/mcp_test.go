@@ -89,8 +89,8 @@ func TestMCPLogLevel_Severity(t *testing.T) {
 }
 
 func TestMCPProtocolVersion(t *testing.T) {
-	v := vo.NewMCPProtocolVersion("2024-11-05")
-	assert.Equal(t, "2024-11-05", v.String())
+	v := vo.NewMCPProtocolVersion("2025-11-25")
+	assert.Equal(t, "2025-11-25", v.String())
 	assert.True(t, v.IsLatest())
 
 	v2 := vo.NewMCPProtocolVersion("")

@@ -243,7 +243,7 @@ func TestError_WithData(t *testing.T) {
 }
 
 func TestConstants(t *testing.T) {
-	if mcp.ProtocolVersion != "2024-11-05" {
+	if mcp.ProtocolVersion != "2025-11-25" {
 		t.Errorf("Unexpected ProtocolVersion: %s", mcp.ProtocolVersion)
 	}
 

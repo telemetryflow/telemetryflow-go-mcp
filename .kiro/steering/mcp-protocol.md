@@ -2,13 +2,13 @@
 
 ## MCP Protocol Implementation
 
-The TelemetryFlow GO MCP Server strictly follows the Model Context Protocol (MCP) specification version 2024-11-05.
+The TelemetryFlow GO MCP Server strictly follows the Model Context Protocol (MCP) specification version 2025-11-25.
 
 ### Protocol Fundamentals
 
 ```go
 // MCP Protocol Version
-const MCPProtocolVersion = "2024-11-05"
+const MCPProtocolVersion = "2025-11-25"
 
 // Transport Layer - JSON-RPC 2.0 over stdio
 type MCPTransport interface {
