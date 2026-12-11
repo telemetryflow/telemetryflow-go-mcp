@@ -1629,7 +1629,7 @@ telemetryflow-go-mcp/
 | ---------------- | ------------- | --------------------- |
 | TFO-GO-MCP       | v1.2.0        | MCP 2025-11-25        |
 | Go               | 1.26+         | Required              |
-| anthropic-sdk-go | v0.2.0-beta.3 | Claude API            |
+| anthropic-sdk-go | v1.84.0       | Claude API            |
 | OTEL SDK         | v1.43.0       | TFO ecosystem aligned |
 | mcp-go           | v0.54.1       | MCP protocol SDK      |
 | Zerolog          | v1.33.0       | Logging               |

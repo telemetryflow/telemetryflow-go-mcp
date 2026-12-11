@@ -45,6 +45,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   telemetry attributes, DB column defaults, and docs. Version negotiation is
   unchanged: the server still echoes a client's requested protocolVersion, so
   clients on `2024-11-05` remain compatible
+- Upgraded the Anthropic Claude SDK **`anthropic-sdk-go` `v0.2.0-beta.3` →
+  `v1.84.0`** (latest stable). Migrated the two renamed variant constructors in
+  `internal/infrastructure/claude/client.go`
+  (`ContentBlockParamOfRequestToolUseBlock` → `NewToolUseBlock`;
+  `MessageCountTokensParamsSystemUnion.OfMessageCountTokenssSystemArray` →
+  `OfTextBlockArray`). Build, vet and full `-race` test suite green
 
 ### Added
 

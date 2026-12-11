@@ -101,7 +101,7 @@ graph LR
 | **Language**         | Go 1.26+                                                |
 | **MCP Protocol**     | 2025-11-25                                              |
 | **MCP SDK**          | mcp-go v0.54.1 (official)                               |
-| **Claude SDK**       | anthropic-sdk-go v0.2.0-beta.3                          |
+| **Claude SDK**       | anthropic-sdk-go v1.84.0                                |
 | **OTEL SDK**         | v1.43.0                                                 |
 | **Architecture**     | DDD/CQRS                                                |
 | **Transport**        | stdio, SSE (planned), WebSocket (planned)               |

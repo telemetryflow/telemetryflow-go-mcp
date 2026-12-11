@@ -175,7 +175,7 @@ func (c *Client) CountTokens(ctx context.Context, request *services.ClaudeReques
 
 	if !request.SystemPrompt.IsEmpty() {
 		params.System = anthropic.MessageCountTokensParamsSystemUnion{
-			OfMessageCountTokenssSystemArray: []anthropic.TextBlockParam{
+			OfTextBlockArray: []anthropic.TextBlockParam{
 				{Text: request.SystemPrompt.String()},
 			},
 		}
@@ -269,7 +269,7 @@ func (c *Client) buildMessages(messages []services.ClaudeMessage) []anthropic.Me
 
 			case vo.ContentTypeToolUse:
 				// Tool use blocks are only in assistant responses
-				content = append(content, anthropic.ContentBlockParamOfRequestToolUseBlock(
+				content = append(content, anthropic.NewToolUseBlock(
 					block.ID,
 					block.Input,
 					block.Name,
