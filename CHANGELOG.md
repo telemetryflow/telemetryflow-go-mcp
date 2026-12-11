@@ -31,37 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- **MCP spec 2025-11-25 conformance** — brought the server up to the current MCP
-  revision (negotiation stays backward-compatible; a `2024-11-05` client still
-  gets `2024-11-05` echoed):
-  - **Protocol correctness**: wired `resources/subscribe` + `resources/unsubscribe`
-    (previously advertised but returned `MethodNotFound`); added change-notification
-    plumbing (`notifications/tools|prompts|resources/list_changed`,
-    `notifications/resources/updated`); declared the `completions` capability;
-    protocol-version negotiation (`SupportedProtocolVersions` + fallback to latest)
-  - **Tool & content richness**: tool `annotations` (readOnly/destructive/idempotent/
-    openWorld hints) + `title`; structured output (`outputSchema` + `structuredContent`);
-    content types `audio`, `resource_link`, embedded `resource`; `_meta` passthrough;
-    opaque-cursor pagination (`nextCursor`) on all list methods
-  - **Streamable HTTP transport** (2025-03-26, replaces deprecated HTTP+SSE) on a
-    single `/mcp` endpoint with `Mcp-Session-Id`, Origin validation, and SSE streams —
-    alongside stdio; see `docs/TRANSPORT.md`
-  - **OAuth 2.1 Resource Server** (2025-06-18) for the HTTP transport: Bearer
-    middleware, `/.well-known/oauth-protected-resource` (RFC 9728), RFC 8707 audience
-    binding, pluggable `TokenValidator` (fail-closed; default off)
-
-### Known gaps / follow-ups
-
-- Elicitation / sampling / roots (client features needing id-correlated outbound
-  requests) and Tasks (2025-11-25 experimental) are not yet implemented
-- Built-in tools don't yet set the new `title`/`annotations`/`outputSchema` via the
-  DTO registration path; `list_changed` emitters exist but aren't auto-triggered
-- HTTP transport tracks its own `Mcp-Session-Id` registry while the core server holds
-  a single session; full multi-client isolation and JWKS token validation are
-  documented extension points
-
 ## [1.3.0] - 2026-12-11
 
 ### Changed
@@ -94,6 +63,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `CODE_OF_CONDUCT.md` (Contributor Covenant)
+- **MCP spec 2025-11-25 conformance** — brought the server up to the current MCP
+  revision (negotiation stays backward-compatible; a `2024-11-05` client still
+  gets `2024-11-05` echoed):
+  - **Protocol correctness**: wired `resources/subscribe` + `resources/unsubscribe`
+    (previously advertised but returned `MethodNotFound`); added change-notification
+    plumbing (`notifications/tools|prompts|resources/list_changed`,
+    `notifications/resources/updated`); declared the `completions` capability;
+    protocol-version negotiation (`SupportedProtocolVersions` + fallback to latest)
+  - **Tool & content richness**: tool `annotations` (readOnly/destructive/idempotent/
+    openWorld hints) + `title`; structured output (`outputSchema` + `structuredContent`);
+    content types `audio`, `resource_link`, embedded `resource`; `_meta` passthrough;
+    opaque-cursor pagination (`nextCursor`) on all list methods
+  - **Streamable HTTP transport** (2025-03-26, replaces deprecated HTTP+SSE) on a
+    single `/mcp` endpoint with `Mcp-Session-Id`, Origin validation, and SSE streams —
+    alongside stdio; see `docs/TRANSPORT.md`
+  - **OAuth 2.1 Resource Server** (2025-06-18) for the HTTP transport: Bearer
+    middleware, `/.well-known/oauth-protected-resource` (RFC 9728), RFC 8707 audience
+    binding, pluggable `TokenValidator` (fail-closed; default off)
+
+### Known gaps / follow-ups
+
+- Elicitation / sampling / roots (client features needing id-correlated outbound
+  requests) and Tasks (2025-11-25 experimental) are not yet implemented
+- Built-in tools don't yet set the new `title`/`annotations`/`outputSchema` via the
+  DTO registration path; `list_changed` emitters exist but aren't auto-triggered
+- HTTP transport tracks its own `Mcp-Session-Id` registry while the core server holds
+  a single session; full multi-client isolation and JWKS token validation are
+  documented extension points
 
 ## [1.2.0] - 2026-05-28
 
@@ -318,7 +315,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date       | Highlights                                                                |
 | ------- | ---------- | ------------------------------------------------------------------------- |
-| 1.3.0   | 2026-12-11 | MCP protocol 2025-11-25, Anthropic SDK v1.84.0, IRM rebrand, ecosystem bump |
+| 1.3.0   | 2026-12-11 | MCP 2025-11-25 conformance (subscribe, annotations, structured output, pagination, Streamable HTTP + OAuth 2.1), Anthropic SDK v1.84.0, IRM rebrand |
 | 1.2.0   | 2026-05-28 | ContextCollector, PromptBuilder, 70+ context types, 11 MCP tools, Go 1.26 |
 | 1.1.2   | 2025-01-09 | Database infrastructure, CI/CD, analytics, comprehensive tests            |
 | 1.1.1   | 2025-01-05 | Initial structure, basic protocol support                                 |
