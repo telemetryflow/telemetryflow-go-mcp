@@ -254,11 +254,11 @@ services:
   #==============================================================================================
 
   #----------------------------------------------------------------------------------------------
-  # TFO-COLLECTOR - TelemetryFlow Collector (OCB Native v1.2.1)
+  # TFO-COLLECTOR - TelemetryFlow Collector (OCB Native v1.4.0)
   #----------------------------------------------------------------------------------------------
   tfo-collector:
     platform: linux/amd64
-    image: telemetryflow/telemetryflow-collector:${TFO_COLLECTOR_VERSION:-1.2.1}
+    image: telemetryflow/telemetryflow-collector:${TFO_COLLECTOR_VERSION:-1.4.0}
     container_name: ${CONTAINER_OTEL:-telemetryflow_mcp_tfo_collector}
     restart: unless-stopped
     command: ["--config=/etc/tfo-collector/tfo-collector.yaml"]
@@ -291,11 +291,11 @@ services:
       - platform
 
   #----------------------------------------------------------------------------------------------
-  # TFO-AGENT - TelemetryFlow Host Metrics Agent (v1.2.0)
+  # TFO-AGENT - TelemetryFlow Host Metrics Agent (v1.3.0)
   #----------------------------------------------------------------------------------------------
   tfo-agent:
     platform: linux/amd64
-    image: telemetryflow/telemetryflow-agent:${TFO_AGENT_VERSION:-1.2.1}
+    image: telemetryflow/telemetryflow-agent:${TFO_AGENT_VERSION:-1.3.0}
     container_name: ${CONTAINER_TFO_AGENT:-telemetryflow_mcp_tfo_agent}
     hostname: ${TFO_AGENT_HOSTNAME:-tfo-agent-mcp}
     restart: unless-stopped

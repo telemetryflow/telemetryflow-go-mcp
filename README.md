@@ -47,10 +47,10 @@ graph LR
             SDK_OTHER[TFO-AnyStacks-SDK<br/>OTEL AnyStacks SDK]
         end
         subgraph "Collection"
-            AGENT[TFO-Agent v1.2.0<br/>OTEL SDK v1.43.0]
+            AGENT[TFO-Agent v1.3.0<br/>OTEL SDK v1.43.0]
         end
         subgraph "Processing"
-            COLLECTOR[TFO-Collector v1.2.1<br/>OTEL v0.152.1]
+            COLLECTOR[TFO-Collector v1.4.0<br/>OTEL v0.152.1]
         end
         subgraph "AI Integration"
             MCP_GO[TFO-Go-MCP v1.2.0<br/>LLM + MCP + Context]
@@ -84,8 +84,8 @@ graph LR
 | Component          | Version    | OTEL Base          | Role                              |
 | ------------------ | ---------- | ------------------ | --------------------------------- |
 | TFO-Core           | v1.4.0     | -                  | Identity & Access Management      |
-| TFO-Agent          | v1.2.0     | SDK v1.43.0        | Telemetry Collection Agent        |
-| TFO-Collector      | v1.2.1     | Collector v0.152.1 | Central Telemetry Processing      |
+| TFO-Agent          | v1.3.0     | SDK v1.43.0        | Telemetry Collection Agent        |
+| TFO-Collector      | v1.4.0     | Collector v0.152.1 | Central Telemetry Processing      |
 | TFO-Go-SDK         | v1.2.0     | SDK v1.43.0        | Go Instrumentation                |
 | TFO-Python-SDK     | v1.2.0     | SDK v1.42.1        | Python Instrumentation            |
 | **TFO-Go-MCP**     | **v1.2.0** | **SDK v1.43.0**    | **Go MCP Server + LLM AI**        |

@@ -29,6 +29,22 @@ All notable changes to TelemetryFlow GO MCP Server (TFO-GO-MCP) will be document
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Rebranded product positioning across source headers and docs from "Community
+  Enterprise Observability Platform" to "AI-Powered Observability & Incident
+  Response Management (IRM) Platform"; aligned contact/security emails to the
+  `telemetryflow.id` domain
+- Bumped ecosystem version references: **TFO-Agent `v1.2.0` → `v1.3.0`** and
+  **TFO-Collector `v1.2.1` → `v1.4.0`** (README matrix + diagram, docker-compose
+  image defaults, `.env.example`, `configs/tfo-collector.yaml`)
+
+### Added
+
+- `CODE_OF_CONDUCT.md` (Contributor Covenant)
+
 ## [1.2.0] - 2026-05-28
 
 ### Added
